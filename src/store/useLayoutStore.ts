@@ -1,30 +1,14 @@
 import { create } from "zustand";
+import { LayoutStore } from "./types";
 
-interface LayoutState {
-  layout: "mobile" | "desktop";
-  statusBarHeight: number;
-  marginX: number;
-  actionHeight: number;
-  parallax: {
-    startX: number;
-    startY: number;
-    x: number;
-    y: number;
-  };
-  switchLayout: () => void;
-  setStatusBarHeight: (height: number) => void;
-  setMarginX: (marginX: number) => void;
-  setActionHeight: (height: number) => void;
-  setParallaxStart: (start: { x: number; y: number }) => void;
-  setParallaxOffset: (offset: { x: number; y: number }) => void;
-  resetParallax: () => void;
-}
-
-const useLayoutStore = create<LayoutState>((set) => ({
-  layout: "desktop",
-  statusBarHeight: 30,
+// all size in pixel
+// these settings are for S23 ultra
+const useLayoutStore = create<LayoutStore>((set) => ({
+  layout: "mobile",
+  configMode: null,
+  statusBarHeight: 35,
   marginX: 10,
-  actionHeight: 350,
+  actionHeight: 255,
   parallax: {
     startX: 0,
     startY: 0,
@@ -35,6 +19,7 @@ const useLayoutStore = create<LayoutState>((set) => ({
     set((state) => ({
       layout: state.layout === "desktop" ? "mobile" : "desktop",
     })),
+  setConfigMode: (mode) => set({ configMode: mode }),
   setStatusBarHeight: (height) => set({ statusBarHeight: height }),
   setMarginX: (marginX) => set({ marginX }),
   setActionHeight: (height) => set({ actionHeight: height }),

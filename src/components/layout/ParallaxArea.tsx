@@ -1,12 +1,19 @@
 import useLayoutStore from "@/store/useLayoutStore";
 import { Box } from "@mui/material";
 import { useEffect } from "react";
+import Sprite from "@/components/livelyContent/Sprite";
+import ParallaxWrapper from "./ParallaxWrapper";
+import Background from "../livelyContent/Background";
 
 const ParallaxArea: React.FC = () => {
-  const { setParallaxOffset, setParallaxStart, resetParallax, parallax } =
-    useLayoutStore();
-
-  const MOVE_MULTIPLIER = 0.3;
+  const {
+    setParallaxOffset,
+    setParallaxStart,
+    resetParallax,
+    statusBarHeight,
+    marginX,
+    actionHeight,
+  } = useLayoutStore();
 
   useEffect(() => {
     function handleDrag(event: TouchEvent) {
@@ -39,26 +46,54 @@ const ParallaxArea: React.FC = () => {
   }, [setParallaxOffset, setParallaxStart, resetParallax]);
 
   return (
-    <Box flex={1} position={"relative"}>
-      <p>Parallax X: {parallax.x}</p>
-      <p> Parallax Y: {parallax.y}</p>
-      <Box
-        position={"absolute"}
-        top={"50%"}
-        left={"50%"}
-        width={"30px"}
-        height={"30px"}
-        borderRadius={"50%"}
-        bgcolor={"red"}
-        style={{
-          transform: `translate(${parallax.x * MOVE_MULTIPLIER}px, ${
-            parallax.y * MOVE_MULTIPLIER
-          }px)`,
+    <Box
+      flex={1}
+      position={"relative"}
+      paddingTop={`${statusBarHeight}px`}
+      paddingX={`${marginX}px`}
+      overflow={"hidden"}
+    >
+      <ParallaxWrapper
+        boxProps={{
+          top: "50%",
+          left: "50%",
+          width: "30px",
+          height: "30px",
+          borderRadius: "50%",
+          bgcolor: "red",
+          zIndex: 2,
         }}
-        sx={{
-          transition: "transform 0.1s",
+        offsetMultiplier={{
+          x: 0.5,
+          y: 0.5,
         }}
       />
+      <ParallaxWrapper
+        boxProps={{
+          bottom: "-20px",
+          left: 0,
+          zIndex: 1,
+        }}
+        offsetMultiplier={{
+          x: 0.3,
+          y: 0.15,
+        }}
+      >
+        <Sprite />
+      </ParallaxWrapper>
+      <ParallaxWrapper
+        boxProps={{
+          bottom: `calc((100vh - ${statusBarHeight + actionHeight}px) * -0.1)`,
+          left: `calc((100vh - ${statusBarHeight + actionHeight}px) * -1)`,
+          zIndex: 0,
+        }}
+        offsetMultiplier={{
+          x: 0.1,
+          y: 0.05,
+        }}
+      >
+        <Background />
+      </ParallaxWrapper>
     </Box>
   );
 };
