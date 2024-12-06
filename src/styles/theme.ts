@@ -3,61 +3,39 @@ import { createTheme } from "@mui/material";
 import "@fontsource/noto-sans";
 
 const theme = createTheme({
-  cssVariables: {
-    colorSchemeSelector: "class",
-  },
-  colorSchemes: {
-    light: {
-      palette: {
-        primary: {
-          main: "#bc97e5",
-          contrastText: "#fff",
-        },
-        secondary: {
-          main: "#fae3cf",
-        },
-        background: {
-          default: "#f5f5f5",
-        },
-        success: {
-          main: "#37c44f",
-          contrastText: "#fff",
-        },
-        error: {
-          main: "#f76157",
-          contrastText: "#fff",
-        },
-        action: {
-          selectedOpacity: 0.3,
-        },
-      },
+  cssVariables: true,
+  palette: {
+    primary: {
+      main: "#1d3937",
+      contrastText: "#fff",
     },
-    dark: {
-      palette: {
-        primary: {
-          main: "#f5b47f",
-          contrastText: "#000",
-        },
-        secondary: {
-          main: "#34116b",
-        },
-        background: {
-          default: "#020202",
-        },
-        success: {
-          main: "#37c44f",
-          contrastText: "#fff",
-        },
-        error: {
-          main: "#f76157",
-          contrastText: "#fff",
-        },
-      },
+    secondary: {
+      main: "#91855a",
+    },
+    background: {
+      default: "#f5f5f5",
+      paper: "#f2f5fd",
+    },
+    success: {
+      main: "#a8c6a2",
+      contrastText: "#000",
+    },
+    error: {
+      main: "#e94d71",
+      contrastText: "#000",
+    },
+    action: {
+      selectedOpacity: 0.3,
+    },
+    text: {
+      primary: "#000",
+      secondary: "#fff",
     },
   },
+
   typography: {
     fontFamily: [
-      "Lexend",
+      "Noto Sans",
       "-apple-system",
       "BlinkMacSystemFont",
       '"Segoe UI"',

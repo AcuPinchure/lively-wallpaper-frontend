@@ -1,17 +1,178 @@
+import useChatStore from "@/store/useChatStore";
 import useLayoutStore from "@/store/useLayoutStore";
-import { DEFAULT_DRESS, SPRITE_DRESS_URL } from "@/utils/constants";
+import {
+  FALLBACK_SPRITE_DRESS,
+  SPRITE_DRESS_URL,
+  SPRITE_FACE_MAP,
+  SPRITE_FACE_URL,
+} from "@/utils/constants";
 import { Box } from "@mui/material";
+import { useEffect, useState } from "react";
+import ImageWithFallback from "./ImageWithFallback";
+import useScenarioStore from "@/store/useScenarioStore";
 
 const Sprite: React.FC = () => {
-  const { statusBarHeight, actionHeight } = useLayoutStore();
+  const [faceShuffle, setFaceShuffle] = useState<number>(0);
+  const [action, setAction] = useState<
+    "jump 0.3s linear" | "shake 0.5s linear" | null
+  >("shake 0.5s linear");
+
+  const { actionHeight } = useLayoutStore();
+  const { expression, expressionOverwrite } = useChatStore();
+  const { currDress } = useScenarioStore();
+
+  const displayExpression = expressionOverwrite || expression;
+
+  const dressSrc = currDress
+    ? `${SPRITE_DRESS_URL}/${currDress}`
+    : FALLBACK_SPRITE_DRESS;
+
+  function shuffleFace() {
+    setTimeout(() => {
+      setFaceShuffle(1);
+    }, 100);
+    setTimeout(() => {
+      setFaceShuffle(2);
+    }, 200);
+    setTimeout(() => {
+      setFaceShuffle(0);
+    }, 300);
+  }
+
+  useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
+
+    function scheduleShuffle() {
+      const intervalRange = [1000, 5000];
+      const randomInterval =
+        Math.random() * (intervalRange[1] - intervalRange[0]) +
+        intervalRange[0];
+      timeoutId = setTimeout(() => {
+        shuffleFace();
+        scheduleShuffle();
+      }, randomInterval);
+    }
+
+    scheduleShuffle();
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (["angry", "sad"].includes(displayExpression)) {
+      setAction("shake 0.5s linear");
+      setTimeout(() => {
+        setAction(null);
+      }, 1000);
+    } else if (["shock", "glad"].includes(displayExpression)) {
+      setAction("jump 0.3s linear");
+      setTimeout(() => {
+        setAction(null);
+      }, 1000);
+    } else {
+      setAction(null);
+    }
+  }, [displayExpression]);
+
+  const SPRITE_FACES = [
+    ...SPRITE_FACE_MAP.angry.map((face, index) => (
+      <img
+        key={face}
+        src={`${SPRITE_FACE_URL}/${face}`}
+        alt={`sprite_angry_${index}`}
+        style={{
+          height: "100%",
+          opacity:
+            displayExpression === "angry" && faceShuffle === index ? 1 : 0,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          zIndex: 1,
+        }}
+      />
+    )),
+    ...SPRITE_FACE_MAP.shock.map((face, index) => (
+      <img
+        key={face}
+        src={`${SPRITE_FACE_URL}/${face}`}
+        alt={`sprite_shock_${index}`}
+        style={{
+          height: "100%",
+          opacity:
+            displayExpression === "shock" && faceShuffle === index ? 1 : 0,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          zIndex: 1,
+        }}
+      />
+    )),
+    ...SPRITE_FACE_MAP.glad.map((face, index) => (
+      <img
+        key={face}
+        src={`${SPRITE_FACE_URL}/${face}`}
+        alt={`sprite_glad_${index}`}
+        style={{
+          height: "100%",
+          opacity:
+            displayExpression === "glad" && faceShuffle === index ? 1 : 0,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          zIndex: 1,
+        }}
+      />
+    )),
+    ...SPRITE_FACE_MAP.sad.map((face, index) => (
+      <img
+        key={face}
+        src={`${SPRITE_FACE_URL}/${face}`}
+        alt={`sprite_sad_${index}`}
+        style={{
+          height: "100%",
+          opacity: displayExpression === "sad" && faceShuffle === index ? 1 : 0,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          zIndex: 1,
+        }}
+      />
+    )),
+    ...SPRITE_FACE_MAP.default.map((face, index) => (
+      <img
+        key={face}
+        src={`${SPRITE_FACE_URL}/${face}`}
+        alt={`sprite_default_${index}`}
+        style={{
+          height: "100%",
+          opacity:
+            displayExpression === "default" && faceShuffle === index ? 1 : 0,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          zIndex: 1,
+        }}
+      />
+    )),
+  ];
 
   return (
-    <Box height={`calc(100vh - ${statusBarHeight + actionHeight}px)`}>
-      <img
-        src={`${SPRITE_DRESS_URL}/${DEFAULT_DRESS}`}
-        alt={"sprite"}
-        style={{ height: "100%" }}
+    <Box
+      height={`calc(100vh - ${actionHeight}px)`}
+      width={`calc((100vh - ${actionHeight}px) / 2)`}
+      sx={{
+        animation: action || "none",
+      }}
+    >
+      <ImageWithFallback
+        src={dressSrc}
+        alt="sprite_dress"
+        width={"100%"}
+        height={"100%"}
       />
+      {SPRITE_FACES}
     </Box>
   );
 };

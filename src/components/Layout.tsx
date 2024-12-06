@@ -1,5 +1,5 @@
 import { Stack } from "@mui/material";
-import StatusBar from "@/components/layout/StatusBar";
+import StatusBar from "./layout/StatusBar";
 import ActionArea from "./layout/ActionArea";
 import ParallaxArea from "./layout/ParallaxArea";
 import StatusBarHeightConfig from "./config/StatusBarHeightConfig";

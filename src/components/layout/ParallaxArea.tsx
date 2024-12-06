@@ -3,7 +3,22 @@ import { Box } from "@mui/material";
 import { useEffect } from "react";
 import Sprite from "@/components/livelyContent/Sprite";
 import ParallaxWrapper from "./ParallaxWrapper";
-import Background from "../livelyContent/Background";
+import Background from "@/components/livelyContent/Background";
+import Chat from "@/components/livelyContent/Chat";
+import DoNotDisturbScreen from "./DoNotDisturbScreen";
+import Options from "../livelyContent/options/Options";
+
+const SHOULD_SPRITE_BLUR: (string | null)[] = [
+  "statusBar",
+  "marginX",
+  "actionHeight",
+];
+const SHOULD_BACKGROUND_BLUR: (string | null)[] = [
+  "dress",
+  "statusBar",
+  "marginX",
+  "actionHeight",
+];
 
 const ParallaxArea: React.FC = () => {
   const {
@@ -13,6 +28,8 @@ const ParallaxArea: React.FC = () => {
     statusBarHeight,
     marginX,
     actionHeight,
+    doNotDisturb,
+    configMode,
   } = useLayoutStore();
 
   useEffect(() => {
@@ -53,46 +70,65 @@ const ParallaxArea: React.FC = () => {
       paddingX={`${marginX}px`}
       overflow={"hidden"}
     >
-      <ParallaxWrapper
-        boxProps={{
-          top: "50%",
-          left: "50%",
-          width: "30px",
-          height: "30px",
-          borderRadius: "50%",
-          bgcolor: "red",
-          zIndex: 2,
-        }}
-        offsetMultiplier={{
-          x: 0.5,
-          y: 0.5,
-        }}
-      />
+      <DoNotDisturbScreen />
       <ParallaxWrapper
         boxProps={{
           bottom: "-20px",
-          left: 0,
+          left:
+            configMode === "dress"
+              ? "150px"
+              : `calc((100vh - ${actionHeight}px) / -40)`,
           zIndex: 1,
         }}
         offsetMultiplier={{
-          x: 0.3,
-          y: 0.15,
+          x: -0.1,
+          y: -0.05,
         }}
+        filter={SHOULD_SPRITE_BLUR.includes(configMode) ? "blur(5px)" : "none"}
       >
         <Sprite />
       </ParallaxWrapper>
       <ParallaxWrapper
         boxProps={{
-          bottom: `calc((100vh - ${statusBarHeight + actionHeight}px) * -0.1)`,
-          left: `calc((100vh - ${statusBarHeight + actionHeight}px) * -1)`,
+          bottom: `calc((100vh - ${actionHeight}px) * -0.1)`,
+          left: `-20vw`,
           zIndex: 0,
         }}
         offsetMultiplier={{
-          x: 0.1,
-          y: 0.05,
+          x: -0.2,
+          y: -0.1,
         }}
+        filter={
+          SHOULD_BACKGROUND_BLUR.includes(configMode) ? "blur(5px)" : "none"
+        }
       >
         <Background />
+      </ParallaxWrapper>
+      <ParallaxWrapper
+        boxProps={{
+          bottom: doNotDisturb ? "50%" : "8px",
+          left: 0,
+          zIndex: 2,
+        }}
+        offsetMultiplier={{
+          x: 0,
+          y: 0,
+        }}
+      >
+        <Chat />
+      </ParallaxWrapper>
+      <ParallaxWrapper
+        boxProps={{
+          bottom: "100px",
+          left: `${marginX + 8}px`,
+          zIndex: 2,
+        }}
+        offsetMultiplier={{
+          x: 0,
+          y: 0,
+        }}
+      >
+        <Options />
       </ParallaxWrapper>
     </Box>
   );

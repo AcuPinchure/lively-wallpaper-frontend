@@ -29,7 +29,14 @@ const StatusBar: React.FC = () => {
   return (
     <ClickAwayListener onClickAway={() => setExpand(false)}>
       <Box top={0} left={0} width={"100%"} position={"fixed"} zIndex={10}>
-        <Box width={"100%"} height={`${statusBarHeight}px`} />
+        <Box
+          width={"100%"}
+          height={`${statusBarHeight}px`}
+          sx={{
+            background:
+              "linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%)",
+          }}
+        />
         <Stack
           direction={"column"}
           justifyContent={"flex-end"}
@@ -52,6 +59,7 @@ const StatusBar: React.FC = () => {
                 handleSetMode("statusBar");
               }}
               variant={"contained"}
+              color="secondary"
             >
               StatusBar
             </Button>
@@ -60,6 +68,7 @@ const StatusBar: React.FC = () => {
                 handleSetMode("marginX");
               }}
               variant={"contained"}
+              color="secondary"
             >
               MarginX
             </Button>
@@ -68,11 +77,12 @@ const StatusBar: React.FC = () => {
                 handleSetMode("actionHeight");
               }}
               variant={"contained"}
+              color="secondary"
             >
               ActionHeight
             </Button>
           </Stack>
-          <IconButton onClick={handleToggleExpand} color="primary">
+          <IconButton onClick={handleToggleExpand} color="secondary">
             {expand ? <CloseIcon /> : <SettingsIcon />}
           </IconButton>
         </Stack>

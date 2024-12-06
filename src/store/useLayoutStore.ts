@@ -4,7 +4,7 @@ import { LayoutStore } from "./types";
 // all size in pixel
 // these settings are for S23 ultra
 const useLayoutStore = create<LayoutStore>((set) => ({
-  layout: "mobile",
+  doNotDisturb: false,
   configMode: null,
   statusBarHeight: 35,
   marginX: 10,
@@ -15,10 +15,7 @@ const useLayoutStore = create<LayoutStore>((set) => ({
     x: 0,
     y: 0,
   },
-  switchLayout: () =>
-    set((state) => ({
-      layout: state.layout === "desktop" ? "mobile" : "desktop",
-    })),
+  setDoNotDisturb: (value) => set({ doNotDisturb: value }),
   setConfigMode: (mode) => set({ configMode: mode }),
   setStatusBarHeight: (height) => set({ statusBarHeight: height }),
   setMarginX: (marginX) => set({ marginX }),

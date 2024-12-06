@@ -1,0 +1,177 @@
+import useChatStore from "@/store/useChatStore";
+import useLayoutStore from "@/store/useLayoutStore";
+import handleDressMenu from "@/utils/handleDressMenu";
+import { Box, ClickAwayListener, Stack } from "@mui/material";
+import {
+  BellSimpleSlash,
+  Cloud,
+  CoatHanger,
+  Gear,
+  ImageSquare,
+} from "@phosphor-icons/react";
+
+const Avatar: React.FC = () => {
+  const {
+    loading,
+    online,
+    expand,
+    setCurrMessage,
+    setLoading,
+    setExpand,
+    setExpression,
+    setOnline,
+    setOptions,
+  } = useChatStore();
+
+  const { setConfigMode } = useLayoutStore();
+
+  const { doNotDisturb, setDoNotDisturb } = useLayoutStore();
+
+  function handleExpandAvatar() {
+    closeChat();
+    setConfigMode(null);
+    setOptions([]);
+    setExpand(true);
+  }
+
+  function handleCollapseAvatar() {
+    setExpand(false);
+  }
+
+  function handleActivateDoNotDisturb() {
+    setOnline(false);
+    setDoNotDisturb(true);
+  }
+
+  function handleDeactivateDoNotDisturb() {
+    setOnline(true);
+    setDoNotDisturb(false);
+  }
+
+  function openChat() {
+    handleCollapseAvatar();
+    setLoading(true);
+    setTimeout(() => {
+      setCurrMessage("你好，我是桜坂しずく，請多指教，先輩～");
+      setExpression("glad");
+      setLoading(false);
+    }, 2000);
+  }
+
+  function closeChat() {
+    setCurrMessage("");
+    setExpression("default");
+  }
+
+  function handleClickMenu(func: () => void) {
+    handleCollapseAvatar();
+    func();
+  }
+
+  const avatarOnClick = doNotDisturb
+    ? handleDeactivateDoNotDisturb
+    : expand
+    ? handleCollapseAvatar
+    : handleExpandAvatar;
+
+  return (
+    <ClickAwayListener onClickAway={handleCollapseAvatar}>
+      <Box
+        height={"48px"}
+        minWidth={"48px"}
+        borderRadius={"24px"}
+        position={"relative"}
+        bgcolor={"background.paper"}
+        boxShadow={"2px 2px 10px 0px rgba(0,0,0,0.3)"}
+        sx={{
+          "&::after": {
+            content: '"專注模式"',
+            position: "absolute",
+            bottom: "-3rem",
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: "100px",
+            textAlign: "center",
+            fontSize: "1.25rem",
+            transition: "opacity 1s",
+            opacity: doNotDisturb ? 0.6 : 0,
+          },
+        }}
+      >
+        <Box
+          width={"56px"}
+          height={"56px"}
+          borderRadius={"50%"}
+          position={"absolute"}
+          top={"-4px"}
+          left={"-4px"}
+          sx={{
+            display: "block",
+            background:
+              "conic-gradient(var(--mui-palette-background-paper),var(--mui-palette-secondary-main))",
+            opacity: loading ? 1 : 0,
+            animation: "rotate 0.7s linear infinite",
+            cursor: "pointer",
+            transition: "width 0.3s",
+          }}
+        />
+        <Box
+          onClick={avatarOnClick}
+          width={"48px"}
+          height={"48px"}
+          borderRadius={"24px"}
+          bgcolor={"background.paper"}
+          position={"absolute"}
+          zIndex={1}
+        >
+          <img
+            src="/logo/shizuku.webp"
+            alt="avatar"
+            style={{
+              filter: online ? "none" : "grayscale(100%)",
+              width: "30px",
+              height: "30px",
+              position: "absolute",
+              inset: "9px",
+            }}
+          />
+        </Box>
+        <Box
+          overflow={"hidden"}
+          height={"48px"}
+          width={expand ? "280px" : 0}
+          position={"relative"}
+          sx={{
+            transition: "width 0.3s",
+          }}
+        >
+          <Stack
+            position={"absolute"}
+            top={0}
+            left={0}
+            direction={"row"}
+            justifyContent={"flex-start"}
+            alignItems={"center"}
+            height={"48px"}
+            width={"280px"}
+            borderRadius={"24px"}
+            spacing={2}
+            fontSize={"30px"}
+            color={"secondary.main"}
+            paddingLeft={"56px"}
+          >
+            <Cloud onClick={() => handleClickMenu(openChat)} />
+            <Gear />
+            <CoatHanger onClick={() => handleClickMenu(handleDressMenu)} />
+            <ImageSquare />
+            <BellSimpleSlash
+              onClick={() => handleClickMenu(handleActivateDoNotDisturb)}
+            />
+          </Stack>
+        </Box>
+      </Box>
+    </ClickAwayListener>
+  );
+};
+
+export default Avatar;
