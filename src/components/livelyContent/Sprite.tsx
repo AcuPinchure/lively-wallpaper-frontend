@@ -15,17 +15,23 @@ const Sprite: React.FC = () => {
   const [faceShuffle, setFaceShuffle] = useState<number>(0);
   const [action, setAction] = useState<
     "jump 0.3s linear" | "shake 0.5s linear" | null
-  >("shake 0.5s linear");
+  >(null);
 
   const { actionHeight } = useLayoutStore();
   const { expression, expressionOverwrite } = useChatStore();
-  const { currDress } = useScenarioStore();
+  const { currDress, dressOverwrite } = useScenarioStore();
 
   const displayExpression = expressionOverwrite || expression;
 
-  const dressSrc = currDress
-    ? `${SPRITE_DRESS_URL}/${currDress}`
-    : FALLBACK_SPRITE_DRESS;
+  let dressSrc: string;
+
+  if (dressOverwrite) {
+    dressSrc = `${SPRITE_DRESS_URL}/${dressOverwrite}`;
+  } else if (currDress) {
+    dressSrc = `${SPRITE_DRESS_URL}/${currDress}`;
+  } else {
+    dressSrc = FALLBACK_SPRITE_DRESS;
+  }
 
   function shuffleFace() {
     setTimeout(() => {

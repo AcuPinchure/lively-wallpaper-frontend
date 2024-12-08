@@ -1,4 +1,5 @@
 import useLayoutStore from "@/store/useLayoutStore";
+import { CUSTOM_EASE } from "@/utils/constants";
 import { Box } from "@mui/material";
 
 const DoNotDisturbScreen: React.FC = () => {
@@ -13,7 +14,7 @@ const DoNotDisturbScreen: React.FC = () => {
       height={doNotDisturb ? `calc(100vh - ${actionHeight}px)` : 0}
       bgcolor={"secondary.main"}
       sx={{
-        transition: "height 0.5s",
+        transition: "height 0.5s " + CUSTOM_EASE,
         // inset bottom box shadow
         boxShadow: "inset 0px -10px 10px 0px rgba(0,0,0,0.3)",
       }}

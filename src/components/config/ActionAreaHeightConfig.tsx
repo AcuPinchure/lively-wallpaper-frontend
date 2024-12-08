@@ -17,7 +17,7 @@ const ActionAreaHeightConfig: React.FC = () => {
     useLayoutStore();
 
   function handleClose() {
-    setConfigMode(null);
+    setConfigMode("UI");
   }
 
   return (
@@ -43,8 +43,10 @@ const ActionAreaHeightConfig: React.FC = () => {
           variant="body1"
           textAlign={"center"}
           position={"absolute"}
-          bottom={10}
+          top={"-2rem"}
           width={"100%"}
+          color="text.secondary"
+          fontWeight={"bold"}
         >
           Current Height: {actionHeight}px
         </Typography>

@@ -16,7 +16,7 @@ const MarginXConfig: React.FC = () => {
   const { setMarginX, marginX, setConfigMode, configMode } = useLayoutStore();
 
   function handleClose() {
-    setConfigMode(null);
+    setConfigMode("UI");
   }
 
   return (
@@ -36,6 +36,7 @@ const MarginXConfig: React.FC = () => {
             position={"absolute"}
             top={10}
             color="white"
+            fontWeight={"bold"}
           >
             Current Size: {marginX}px
           </Typography>

@@ -7,17 +7,20 @@ import Background from "@/components/livelyContent/Background";
 import Chat from "@/components/livelyContent/Chat";
 import DoNotDisturbScreen from "./DoNotDisturbScreen";
 import Options from "../livelyContent/options/Options";
+import { LayoutStore } from "@/store/types";
 
-const SHOULD_SPRITE_BLUR: (string | null)[] = [
+const SHOULD_SPRITE_BLUR: LayoutStore["configMode"][] = [
   "statusBar",
   "marginX",
   "actionHeight",
+  "UI",
 ];
-const SHOULD_BACKGROUND_BLUR: (string | null)[] = [
+const SHOULD_BACKGROUND_BLUR: LayoutStore["configMode"][] = [
   "dress",
   "statusBar",
   "marginX",
   "actionHeight",
+  "UI",
 ];
 
 const ParallaxArea: React.FC = () => {
@@ -62,6 +65,19 @@ const ParallaxArea: React.FC = () => {
     };
   }, [setParallaxOffset, setParallaxStart, resetParallax]);
 
+  let spriteOffset = `calc((100vh - ${actionHeight}px) / -40)`;
+
+  switch (configMode) {
+    case "dress":
+      spriteOffset = "150px";
+      break;
+    case "background":
+      spriteOffset = "-100vw";
+      break;
+    default:
+      break;
+  }
+
   return (
     <Box
       flex={1}
@@ -74,10 +90,7 @@ const ParallaxArea: React.FC = () => {
       <ParallaxWrapper
         boxProps={{
           bottom: "-20px",
-          left:
-            configMode === "dress"
-              ? "150px"
-              : `calc((100vh - ${actionHeight}px) / -40)`,
+          left: spriteOffset,
           zIndex: 1,
         }}
         offsetMultiplier={{

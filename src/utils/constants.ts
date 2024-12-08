@@ -67,3 +67,110 @@ export const RNG_PER_DAY = [
   0.792, 0.158, 0.623, 0.068, 0.161, 0.036, 0.784, 0.627, 0.446, 0.854, 0.259,
   0.478, 0.168, 0.948,
 ];
+
+export const SPRITE_DRESS_MAP = {
+  jog: {
+    hot: ["summer_practice_style.png"],
+    warm: ["summer_practice_style.png"],
+    cool: ["winter_practice_style.png"],
+    cold: ["winter_practice_style.png"],
+  },
+  school: {
+    summer: ["summer_uniform.png"],
+    winter: ["winter_uniform.png"],
+    winter_snow: ["fes_sr_3.png"],
+  },
+  club: {
+    hot: ["summer_practice_style.png", "stage_costume.png"],
+    warm: ["summer_practice_style.png", "stage_costume.png"],
+    cool: ["winter_practice_style.png", "stage_costume.png"],
+    cold: ["winter_practice_style.png", "stage_costume.png"],
+  },
+  casual: {
+    hot: ["summer_private.png", "gacha_sr_2.png", "fes_ur_1.png"],
+    warm: [
+      "event_sr_1.png",
+      "event_sr_8.png",
+      "event_ur_3.png",
+      "event_ur_6.png",
+      "gacha_ur_2.png",
+    ],
+    cool: [
+      "winter_private.png",
+      "event_sr_3.png",
+      "event_ur_2_a.png",
+      "fes_ur_3.png",
+    ],
+    cold: ["event_sr_6.png", "fes_sr_1.png", "gacha_ur_1.png"],
+  },
+  play: {
+    hot: [
+      "event_sr_4.png",
+      "event_ur_1.png",
+      "event_ur_7.png",
+      "event_ur_8.png",
+      "swimsuit.png",
+    ],
+    warm: [
+      "event_sr_2.png",
+      "event_sr_4.png",
+      "event_sr_7.png",
+      "event_ur_7.png",
+    ],
+    cool: [
+      "event_sr_2.png",
+      "event_sr_4.png",
+      "event_sr_7.png",
+      "event_ur_2.png",
+    ],
+    cold: [
+      "event_sr_2.png",
+      "event_sr_4.png",
+      "event_sr_7.png",
+      "event_ur_2.png",
+    ],
+  },
+  home: {
+    hot: ["fes_ur_2.png", "event_sr_9.png"],
+    warm: ["fes_ur_2.png", "event_sr_9.png"],
+    cool: ["pajama.png"],
+    cold: ["pajama.png"],
+  },
+} as const;
+
+export const SPRITE_DRESS_NAMES = {
+  summer_uniform: "夏季制服",
+  winter_uniform: "冬季制服",
+  summer_private: "夏季私服",
+  winter_private: "冬季私服",
+  summer_practice_style: "夏季訓練服",
+  winter_practice_style: "冬季訓練服",
+  stage_costume: "理想的女主角",
+  pajama: "睡衣放髮",
+  fes_sr_1: "命運的邂逅",
+  fes_sr_3: "冬季制服外套",
+  fes_ur_1: "盛開的花園",
+  fes_ur_2: "森林的香氣",
+  fes_ur_3: "練習擺動作",
+  gacha_sr_2: "很有上進心",
+  gacha_ur_1: "奧菲莉亞",
+  gacha_ur_2: "可愛的孩子",
+  event_sr_1: "水之精靈",
+  event_sr_2: "桌球之道",
+  event_sr_3: "化成一陣風",
+  event_sr_4: "役者之魂",
+  event_sr_6: "意外的素顏",
+  event_sr_7: "優雅的紅葉",
+  event_sr_8: "同款的兔子",
+  event_sr_9: "かなしず之夜",
+  event_ur_1: "桜坂牌刨冰",
+  event_ur_2: "月之世界",
+  event_ur_2_a: "前輩是我的",
+  event_ur_3: "真愛巧克力",
+  event_ur_6: "庭園派對",
+  event_ur_7: "夏日祭典",
+  event_ur_8: "叢林探險隊",
+  swimsuit: "海浪的聲音",
+} as const;
+
+export const CUSTOM_EASE = "cubic-bezier(.47,0,.08,.99)";

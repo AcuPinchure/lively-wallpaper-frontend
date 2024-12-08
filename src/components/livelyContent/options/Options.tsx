@@ -1,25 +1,22 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import useChatStore from "@/store/useChatStore";
-import { Box, Stack } from "@mui/material";
+import { Stack } from "@mui/material";
 import MenuItem from "./MenuItem";
 import BackButton from "./BackButton";
 
 const Options: React.FC = () => {
   const { options } = useChatStore();
 
-  const optionComponents = options.map((option) => {
+  const optionComponents = options.map((option, index) => {
     if (option.type === "option") {
       return (
-        <Box key={option.text + (option.activeSubscriber?.stateName || "")}>
-          <MenuItem {...option} />
-        </Box>
+        <MenuItem
+          {...option}
+          key={option.text + (option.activeSubscriber?.stateName || "")}
+          delay={index * 50}
+        />
       );
     } else {
-      return (
-        <Box key={"back"}>
-          <BackButton onClick={option.onClick} />
-        </Box>
-      );
+      return <BackButton onClick={option.onClick} key={"back"} />;
     }
   });
 

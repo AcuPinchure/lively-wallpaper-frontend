@@ -1,20 +1,24 @@
 import useChatStore from "@/store/useChatStore";
 import useLayoutStore from "@/store/useLayoutStore";
-import handleDressMenu from "@/utils/handleDressMenu";
+import { CUSTOM_EASE } from "@/utils/constants";
+import handleBackgroundMenu from "@/utils/configHandlers/handleBackgroundMenu";
+import handleDressMenu from "@/utils/configHandlers/handleDressMenu";
 import { Box, ClickAwayListener, Stack } from "@mui/material";
 import {
   BellSimpleSlash,
-  Cloud,
+  ChatCircleDots,
   CoatHanger,
   Gear,
   ImageSquare,
 } from "@phosphor-icons/react";
+import handleUIMenu from "@/utils/configHandlers/handleUIMenu";
 
 const Avatar: React.FC = () => {
   const {
     loading,
     online,
     expand,
+    currMessage,
     setCurrMessage,
     setLoading,
     setExpand,
@@ -23,19 +27,19 @@ const Avatar: React.FC = () => {
     setOptions,
   } = useChatStore();
 
-  const { setConfigMode } = useLayoutStore();
+  const { setConfigMode, configMode } = useLayoutStore();
 
   const { doNotDisturb, setDoNotDisturb } = useLayoutStore();
 
   function handleExpandAvatar() {
-    closeChat();
-    setConfigMode(null);
-    setOptions([]);
     setExpand(true);
   }
 
   function handleCollapseAvatar() {
+    closeChat();
     setExpand(false);
+    setConfigMode(null);
+    setOptions([]);
   }
 
   function handleActivateDoNotDisturb() {
@@ -68,14 +72,27 @@ const Avatar: React.FC = () => {
     func();
   }
 
-  const avatarOnClick = doNotDisturb
-    ? handleDeactivateDoNotDisturb
-    : expand
-    ? handleCollapseAvatar
-    : handleExpandAvatar;
+  function handleOpenDressMenu() {
+    setCurrMessage("咦？前輩要幫我挑衣服？");
+    setExpression("shock");
+    handleDressMenu();
+  }
+
+  let avatarOnClick: () => void;
+
+  if (doNotDisturb) {
+    avatarOnClick = handleDeactivateDoNotDisturb;
+  } else if (!expand && configMode === null && currMessage === "") {
+    avatarOnClick = handleExpandAvatar;
+  } else {
+    avatarOnClick = handleCollapseAvatar;
+  }
+
+  const handleClickAway =
+    configMode === null && currMessage === "" ? handleCollapseAvatar : () => {};
 
   return (
-    <ClickAwayListener onClickAway={handleCollapseAvatar}>
+    <ClickAwayListener onClickAway={handleClickAway}>
       <Box
         height={"48px"}
         minWidth={"48px"}
@@ -93,7 +110,7 @@ const Avatar: React.FC = () => {
             width: "100px",
             textAlign: "center",
             fontSize: "1.25rem",
-            transition: "opacity 1s",
+            transition: "opacity 1s " + CUSTOM_EASE,
             opacity: doNotDisturb ? 0.6 : 0,
           },
         }}
@@ -112,7 +129,7 @@ const Avatar: React.FC = () => {
             opacity: loading ? 1 : 0,
             animation: "rotate 0.7s linear infinite",
             cursor: "pointer",
-            transition: "width 0.3s",
+            transition: "width 0.3s " + CUSTOM_EASE,
           }}
         />
         <Box
@@ -139,10 +156,10 @@ const Avatar: React.FC = () => {
         <Box
           overflow={"hidden"}
           height={"48px"}
-          width={expand ? "280px" : 0}
+          width={expand ? "280px" : "48px"}
           position={"relative"}
           sx={{
-            transition: "width 0.3s",
+            transition: "width 0.3s " + CUSTOM_EASE,
           }}
         >
           <Stack
@@ -160,10 +177,12 @@ const Avatar: React.FC = () => {
             color={"secondary.main"}
             paddingLeft={"56px"}
           >
-            <Cloud onClick={() => handleClickMenu(openChat)} />
-            <Gear />
-            <CoatHanger onClick={() => handleClickMenu(handleDressMenu)} />
-            <ImageSquare />
+            <ChatCircleDots onClick={() => handleClickMenu(openChat)} />
+            <Gear onClick={() => handleClickMenu(handleUIMenu)} />
+            <CoatHanger onClick={() => handleClickMenu(handleOpenDressMenu)} />
+            <ImageSquare
+              onClick={() => handleClickMenu(handleBackgroundMenu)}
+            />
             <BellSimpleSlash
               onClick={() => handleClickMenu(handleActivateDoNotDisturb)}
             />

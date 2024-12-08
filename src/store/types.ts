@@ -2,6 +2,7 @@ export interface LayoutStore {
   doNotDisturb: boolean;
   configMode:
     | null
+    | "UI"
     | "statusBar"
     | "marginX"
     | "actionHeight"
@@ -20,6 +21,7 @@ export interface LayoutStore {
   setConfigMode: (
     mode:
       | null
+      | "UI"
       | "statusBar"
       | "marginX"
       | "actionHeight"

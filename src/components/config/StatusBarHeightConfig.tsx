@@ -17,7 +17,7 @@ const StatusBarHeightConfig: React.FC = () => {
     useLayoutStore();
 
   function handleClose() {
-    setConfigMode(null);
+    setConfigMode("UI");
   }
 
   return (
@@ -27,11 +27,18 @@ const StatusBarHeightConfig: React.FC = () => {
         top={0}
         left={0}
         bgcolor={"error.main"}
-        textAlign={"center"}
         width={"100vw"}
         height={`${statusBarHeight}px`}
       >
-        <Typography variant="body1" textAlign={"center"}>
+        <Typography
+          variant="body1"
+          textAlign={"center"}
+          width={"100vw"}
+          position={"absolute"}
+          bottom={"-1.5rem"}
+          color="text.secondary"
+          fontWeight={"bold"}
+        >
           Current Height: {statusBarHeight}px
         </Typography>
       </Box>

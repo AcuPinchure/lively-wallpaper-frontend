@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ImageWithFallbackProps } from "./types";
 import { Box } from "@mui/material";
+import useChatStore from "@/store/useChatStore";
 
 const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   src,
@@ -12,8 +13,12 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   const [currentSrc, setCurrentSrc] = useState(src);
   const [isError, setIsError] = useState(false);
 
+  const { setLoading } = useChatStore();
+
   useEffect(() => {
     if (!src) return;
+
+    setLoading(true);
 
     const img = new Image();
     img.src = src;
@@ -21,10 +26,12 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
     const handleLoad = () => {
       setIsError(false);
       setCurrentSrc(src);
+      setLoading(false);
     };
 
     const handleError = () => {
       setIsError(true);
+      setLoading(false);
     };
 
     img.addEventListener("load", handleLoad);
@@ -34,10 +41,10 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
       img.removeEventListener("load", handleLoad);
       img.removeEventListener("error", handleError);
     };
-  }, [src]);
+  }, [src, setLoading]);
 
   return (
-    <Box sx={sx} width={width} height={height}>
+    <Box sx={sx} width={width} height={height} position={"relative"}>
       {isError && !currentSrc ? (
         <div>image failed to load</div>
       ) : (

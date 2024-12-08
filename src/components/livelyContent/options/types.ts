@@ -6,6 +6,7 @@ export interface MenuItemProps {
     value: string | null;
   };
   onClick?: () => void;
+  delay?: number;
 }
 
 export interface BackButtonProps {
