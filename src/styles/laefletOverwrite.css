@@ -1,0 +1,9 @@
+.leaflet-tooltip {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.leaflet-tooltip-top:before {
+  border-top-color: transparent;
+}

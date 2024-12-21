@@ -8,6 +8,7 @@ import Chat from "@/components/livelyContent/Chat";
 import DoNotDisturbScreen from "./DoNotDisturbScreen";
 import Options from "../livelyContent/options/Options";
 import { LayoutStore } from "@/store/types";
+import Map from "@/components/map/Map";
 
 const SHOULD_SPRITE_BLUR: LayoutStore["configMode"][] = [
   "statusBar",
@@ -87,6 +88,21 @@ const ParallaxArea: React.FC = () => {
       overflow={"hidden"}
     >
       <DoNotDisturbScreen />
+      <ParallaxWrapper
+        boxProps={{
+          bottom: "0",
+          left: 0,
+          zIndex: 0,
+          width: "100vw",
+          height: `calc(100vh - ${actionHeight}px)`,
+        }}
+        offsetMultiplier={{
+          x: 0,
+          y: 0,
+        }}
+      >
+        <Map />
+      </ParallaxWrapper>
       <ParallaxWrapper
         boxProps={{
           bottom: "-20px",

@@ -4,6 +4,10 @@ import { LayoutStore } from "./types";
 // all size in pixel
 // these settings are for S23 ultra
 const useLayoutStore = create<LayoutStore>((set) => ({
+  loading: {
+    sprite: false,
+    background: false,
+  },
   doNotDisturb: false,
   configMode: null,
   statusBarHeight: 35,
@@ -15,6 +19,8 @@ const useLayoutStore = create<LayoutStore>((set) => ({
     x: 0,
     y: 0,
   },
+  setLoading: (loading) =>
+    set((state) => ({ loading: { ...state.loading, ...loading } })),
   setDoNotDisturb: (value) => set({ doNotDisturb: value }),
   setConfigMode: (mode) => set({ configMode: mode }),
   setStatusBarHeight: (height) => set({ statusBarHeight: height }),

@@ -6,7 +6,7 @@ import {
   SPRITE_FACE_MAP,
   SPRITE_FACE_URL,
 } from "@/utils/constants";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import ImageWithFallback from "./ImageWithFallback";
 import useScenarioStore from "@/store/useScenarioStore";
@@ -17,7 +17,7 @@ const Sprite: React.FC = () => {
     "jump 0.3s linear" | "shake 0.5s linear" | null
   >(null);
 
-  const { actionHeight } = useLayoutStore();
+  const { actionHeight, setLoading, loading } = useLayoutStore();
   const { expression, expressionOverwrite } = useChatStore();
   const { currDress, dressOverwrite } = useScenarioStore();
 
@@ -168,17 +168,46 @@ const Sprite: React.FC = () => {
     <Box
       height={`calc(100vh - ${actionHeight}px)`}
       width={`calc((100vh - ${actionHeight}px) / 2)`}
+      position={"relative"}
       sx={{
         animation: action || "none",
       }}
     >
-      <ImageWithFallback
-        src={dressSrc}
-        alt="sprite_dress"
+      <Box
+        position={"relative"}
         width={"100%"}
         height={"100%"}
-      />
-      {SPRITE_FACES}
+        sx={{
+          filter: loading.sprite ? "blur(5px) brightness(0.5)" : "none",
+          transition: "filter 0.25s",
+        }}
+      >
+        <ImageWithFallback
+          src={dressSrc}
+          alt="sprite_dress"
+          width={"100%"}
+          height={"100%"}
+          onLoading={(loading) => {
+            setLoading({ sprite: loading });
+          }}
+        />
+        {SPRITE_FACES}
+      </Box>
+      {loading.sprite && (
+        <Typography
+          variant={"h6"}
+          color="textSecondary"
+          textAlign={"center"}
+          sx={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+          }}
+        >
+          換裝中...
+        </Typography>
+      )}
     </Box>
   );
 };

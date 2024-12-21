@@ -1,24 +1,78 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import useLayoutStore from "@/store/useLayoutStore";
-import { BACKGROUND_URL, FALLBACK_BACKGROUND } from "@/utils/constants";
+import {
+  BACKGROUND_DATA,
+  BACKGROUND_URL,
+  FALLBACK_BACKGROUND,
+} from "@/utils/constants";
 import { Box } from "@mui/material";
 import ImageWithFallback from "./ImageWithFallback";
 import useScenarioStore from "@/store/useScenarioStore";
+import { useEffect, useState } from "react";
+import useChatStore from "@/store/useChatStore";
 
 const Background: React.FC = () => {
-  const { actionHeight } = useLayoutStore();
-  const { currBackground } = useScenarioStore();
+  const [hide, setHide] = useState(false);
+  const [animationStart, setAnimationStart] = useState(false);
 
-  const bGSrc = currBackground
-    ? `${BACKGROUND_URL}/${currBackground}`
+  const { actionHeight, configMode, setLoading, loading } = useLayoutStore();
+  const { currBackground, backgroundOverwrite } = useScenarioStore();
+  const { setCurrMessage } = useChatStore();
+
+  const displayBackground = backgroundOverwrite || currBackground;
+
+  const bGSrc = displayBackground
+    ? `${BACKGROUND_URL}/${displayBackground}`
     : FALLBACK_BACKGROUND;
 
+  useEffect(() => {
+    if (configMode === "background") {
+      setAnimationStart(true);
+      setTimeout(() => {
+        setHide(true);
+      }, 500);
+    } else {
+      setHide(false);
+      setTimeout(() => {
+        setAnimationStart(false);
+      }, 10);
+    }
+  }, [configMode]);
+
+  useEffect(() => {
+    if (configMode === null && displayBackground) {
+      if (loading.background) {
+        setCurrMessage(
+          `前往${
+            BACKGROUND_DATA[displayBackground as keyof typeof BACKGROUND_DATA]
+              .location
+          }中~`
+        );
+      } else {
+        setCurrMessage("");
+      }
+    }
+  }, [loading.background, configMode, displayBackground]);
+
   return (
-    <Box height={`calc((100vh - ${actionHeight}px) * 1.2)`} width={`140vw`}>
+    <Box
+      height={`calc((100vh - ${actionHeight}px) * 1.2)`}
+      width={`140vw`}
+      sx={{
+        opacity: animationStart ? 0 : 1,
+        scale: animationStart ? 0.5 : 1,
+        display: hide ? "none" : "block",
+        transition: "opacity 0.5s, scale 0.5s",
+      }}
+    >
       <ImageWithFallback
         src={bGSrc}
         alt="background"
         width={"100%"}
         height={"100%"}
+        onLoading={(loading) => {
+          setLoading({ background: loading });
+        }}
       />
     </Box>
   );

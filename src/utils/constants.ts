@@ -174,3 +174,5 @@ export const SPRITE_DRESS_NAMES = {
 } as const;
 
 export const CUSTOM_EASE = "cubic-bezier(.47,0,.08,.99)";
+
+export { BACKGROUND_DATA, LOCATION_DATA } from "./backgroundData";

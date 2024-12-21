@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <style>
+      #preview {
+        height: auto;
+        width: 100%;
+      }
+      .row {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .column {
+        flex: 1;
+        padding: 1rem;
+      }
+      #data {
+        width: 100%;
+        height: 300px;
+      }
+      label {
+        display: block;
+        font-size: large;
+      }
+      button {
+        font-size: large;
+      }
+      input {
+        font-size: large;
+        width: 100%;
+        margin-bottom: 1rem;
+      }
+      #image-field,
+      #location-field {
+        font-size: large;
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: flex-start;
+        gap: 1rem;
+      }
+      #location-field .column {
+        padding: 0;
+      }
+      #image-field select,
+      #location-field select {
+        font-size: large;
+        display: inline-block;
+      }
+      #map {
+        height: 800px;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Location tool</h1>
+    <div class="row">
+      <div class="column">
+        <form action="" id="form">
+          <label for="name">Location</label>
+          <div id="location-field">
+            <button type="button" id="prev">prev</button>
+            <select name="" id="choose-location"></select>
+            <button type="button" id="next">next</button>
+          </div>
+          <br />
+          <div class="row">
+            <div class="column">
+              <img src="" alt="" id="preview" />
+            </div>
+          </div>
+          <br />
+
+          <label for="coords">Coords</label>
+          <div class="row">
+            <div class="column">
+              <input type="text" id="coords-lat" readonly />
+            </div>
+            <div class="column">
+              <input type="text" id="coords-lng" readonly />
+            </div>
+          </div>
+
+          <br />
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+      <div class="column">
+        <div id="map"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="column">
+        <textarea readonly name="" id="data"></textarea>
+      </div>
+    </div>
+    <script>
+      var currMarker;
+
+      var map = L.map("map").setView(
+        [35.629916547963745, 139.79362152712446],
+        19
+      );
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+      }).addTo(map);
+
+      function setMarker(lat, lng) {
+        if (currMarker) {
+          map.removeLayer(currMarker);
+        }
+        const locationLat = document.getElementById("coords-lat");
+        const locationLng = document.getElementById("coords-lng");
+        locationLat.value = lat;
+        locationLng.value = lng;
+        currMarker = L.marker([lat, lng]).addTo(map);
+
+        if (!(lat * lng === 0)) {
+          map.setView([lat, lng], 19);
+        }
+      }
+
+      map.on("click", (e) => {
+        setMarker(e.latlng.lat, e.latlng.lng);
+      });
+    </script>
+    <script>
+      function updateData(json) {
+        document.getElementById("data").value = JSON.stringify(json, null, 2);
+        window.localStorage.setItem("locationData", JSON.stringify(json));
+      }
+      function loadData() {
+        const data = document.getElementById("data").value;
+        return JSON.parse(data);
+      }
+      function updateSelect() {
+        const data = loadData();
+        const select = document.getElementById("choose-location");
+        select.innerHTML = "";
+        Object.values(data).forEach((item, index) => {
+          const option = document.createElement("option");
+          option.value = item.location_name;
+          option.text = item.location_name;
+          select.appendChild(option);
+        });
+      }
+      function handlePrev() {
+        handleSubmit();
+        const select = document.getElementById("choose-location");
+        const index = select.selectedIndex;
+        if (index > 0) {
+          select.selectedIndex = index - 1;
+          handleSelect();
+        }
+      }
+      function handleNext() {
+        handleSubmit();
+        const select = document.getElementById("choose-location");
+        const index = select.selectedIndex;
+        if (index < select.options.length - 1) {
+          select.selectedIndex = index + 1;
+          handleSelect();
+        }
+      }
+      function handleSelect() {
+        const data = loadData();
+        const select = document.getElementById("choose-location");
+        const key = select.value;
+        const item = data[key];
+        setMarker(item.lat, item.lng);
+        handlePreview();
+      }
+      function handleSubmit() {
+        const chooseLocation = document.getElementById("choose-location");
+        const coordsLat = document.getElementById("coords-lat");
+        const coordsLng = document.getElementById("coords-lng");
+        const currData = loadData();
+        currData[chooseLocation.value].lat = coordsLat.value;
+        currData[chooseLocation.value].lng = coordsLng.value;
+        updateData(currData);
+      }
+      function collectExistingLocation() {
+        const bGData = JSON.parse(
+          window.localStorage.getItem("backgroundData")
+        );
+        if (!window.localStorage.getItem("locationData")) {
+          window.localStorage.setItem("locationData", JSON.stringify({}));
+        }
+        const currData = JSON.parse(
+          window.localStorage.getItem("locationData") || "{}"
+        );
+        const locationSet = new Set();
+        Object.values(bGData).forEach((item) => {
+          locationSet.add(item.location);
+        });
+        locationSet.forEach((location) => {
+          if (!currData[location]) {
+            currData[location] = { location_name: location, lat: 0, lng: 0 };
+          }
+        });
+        updateData(currData);
+      }
+      function handlePreview() {
+        const bGData = JSON.parse(
+          window.localStorage.getItem("backgroundData")
+        );
+        const select = document.getElementById("choose-location");
+        const key = select.value;
+        const item = Object.values(bGData).find(
+          (item) => item.location === key
+        );
+        const preview = document.getElementById("preview");
+        preview.src = "/public/background/" + item.file_name;
+      }
+    </script>
+    <script>
+      const form = document.getElementById("form");
+      const chooseLocation = document.getElementById("choose-location");
+      const prev = document.getElementById("prev");
+      const next = document.getElementById("next");
+
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        handleSubmit();
+      };
+
+      chooseLocation.onchange = handleSelect;
+      prev.onclick = handlePrev;
+      next.onclick = handleNext;
+    </script>
+    <script>
+      window.onload = () => {
+        collectExistingLocation();
+        const data = window.localStorage.getItem("locationData");
+        updateData(JSON.parse(data));
+        updateSelect();
+        handleSelect();
+      };
+    </script>
+  </body>
+</html>

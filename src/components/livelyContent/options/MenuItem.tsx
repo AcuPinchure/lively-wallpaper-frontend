@@ -27,9 +27,6 @@ const MenuItem: React.FC<MenuItemProps> = ({
     ? SUBSCRIBE_MAP[activeSubscriber.stateName] === activeSubscriber.value
     : false;
 
-  console.log("activeSubscriber", activeSubscriber);
-  console.log("dressOverwrite", dressOverwrite);
-
   useEffect(() => {
     const timeout = setTimeout(() => {
       setIsSlidingOut(false);

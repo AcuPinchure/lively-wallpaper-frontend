@@ -1,4 +1,8 @@
 export interface LayoutStore {
+  loading: {
+    sprite: boolean;
+    background: boolean;
+  };
   doNotDisturb: boolean;
   configMode:
     | null
@@ -17,6 +21,9 @@ export interface LayoutStore {
     x: number;
     y: number;
   };
+  setLoading: (
+    loading: Partial<{ sprite: boolean; background: boolean }>
+  ) => void;
   setDoNotDisturb: (value: boolean) => void;
   setConfigMode: (
     mode:
@@ -92,4 +99,20 @@ export interface ScenarioStore {
   setCurrentBackground: (background: string) => void;
   setDressOverwrite: (dress: string | null) => void;
   setBackgroundOverwrite: (background: string | null) => void;
+}
+
+interface MarkerData {
+  name: string;
+  isHere: boolean;
+  lat: number;
+  lng: number;
+}
+
+export interface MapStore {
+  loading: boolean;
+  viewBounds: [[number, number], [number, number]];
+  markers: MarkerData[];
+  setMarkers: (markers: MarkerData[]) => void;
+  fitBounds: () => void;
+  setLoading: (loading: boolean) => void;
 }

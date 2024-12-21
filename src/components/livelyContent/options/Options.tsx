@@ -26,7 +26,6 @@ const Options: React.FC = () => {
       spacing={2}
       alignItems={"flex-start"}
       justifyContent={"flex-end"}
-      height={"400px"}
     >
       {optionComponents}
     </Stack>

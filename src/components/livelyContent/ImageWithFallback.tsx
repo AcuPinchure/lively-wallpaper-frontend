@@ -1,7 +1,7 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect } from "react";
 import { ImageWithFallbackProps } from "./types";
 import { Box } from "@mui/material";
-import useChatStore from "@/store/useChatStore";
 
 const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   src,
@@ -9,16 +9,15 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   width,
   height,
   sx,
+  onLoading,
 }) => {
   const [currentSrc, setCurrentSrc] = useState(src);
   const [isError, setIsError] = useState(false);
 
-  const { setLoading } = useChatStore();
-
   useEffect(() => {
     if (!src) return;
 
-    setLoading(true);
+    onLoading(true);
 
     const img = new Image();
     img.src = src;
@@ -26,12 +25,12 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
     const handleLoad = () => {
       setIsError(false);
       setCurrentSrc(src);
-      setLoading(false);
+      onLoading(false);
     };
 
     const handleError = () => {
       setIsError(true);
-      setLoading(false);
+      onLoading(false);
     };
 
     img.addEventListener("load", handleLoad);
@@ -41,7 +40,7 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
       img.removeEventListener("load", handleLoad);
       img.removeEventListener("error", handleError);
     };
-  }, [src, setLoading]);
+  }, [src]);
 
   return (
     <Box sx={sx} width={width} height={height} position={"relative"}>
