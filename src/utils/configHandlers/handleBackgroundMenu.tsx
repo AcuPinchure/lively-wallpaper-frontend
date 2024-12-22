@@ -89,6 +89,7 @@ export function loadMarkerFromLocation(location: string) {
         loc.startsWith(location) &&
         loc.split("/").length === locationSplit.length + 1
     );
+    console.log(childLocations);
     if (childLocations.length === 0) {
       setLoading(true);
       const backgroundsOfLocation = Object.values(BACKGROUND_DATA).filter(

@@ -21,12 +21,12 @@ const useMapStore = create<MapStore>((set, get) => ({
       bounds[1][1] = Math.max(bounds[1][1], marker.lng);
       const latSize = Math.abs(bounds[1][0] - bounds[0][0]);
       const lngSize = Math.abs(bounds[1][1] - bounds[0][1]);
-      const maxSize = Math.max(latSize, lngSize);
-      bounds[0][0] -= maxSize * 0.01;
-      bounds[0][1] -= maxSize * 0.01;
-      bounds[1][0] += maxSize * 0.01;
-      bounds[1][1] += maxSize * 0.01;
+      bounds[0][0] -= latSize * 0.04;
+      bounds[0][1] -= lngSize * 0.02;
+      bounds[1][0] += latSize * 0.04;
+      bounds[1][1] += lngSize * 0.02;
     }
+    console.log(bounds);
     set({ viewBounds: bounds });
   },
   setLoading: (loading) => set({ loading }),

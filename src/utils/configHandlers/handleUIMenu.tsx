@@ -3,7 +3,7 @@ import useLayoutStore from "@/store/useLayoutStore";
 
 const { setCurrMessage, setExpression, setOptions } = useChatStore.getState();
 
-const { setConfigMode } = useLayoutStore.getState();
+const { setConfigMode, setShowDebug } = useLayoutStore.getState();
 
 export default function handleUIMenu() {
   setConfigMode("UI");
@@ -29,6 +29,20 @@ export default function handleUIMenu() {
       text: "兩側邊界寬度",
       onClick: () => {
         setConfigMode("marginX");
+      },
+    },
+    {
+      type: "option",
+      text: "顯示Debug資訊",
+      onClick: () => {
+        setShowDebug(true);
+      },
+    },
+    {
+      type: "option",
+      text: "隱藏Debug資訊",
+      onClick: () => {
+        setShowDebug(false);
       },
     },
     {

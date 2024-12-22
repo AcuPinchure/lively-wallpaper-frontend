@@ -21,6 +21,7 @@ export interface LayoutStore {
     x: number;
     y: number;
   };
+  showDebug: boolean;
   setLoading: (
     loading: Partial<{ sprite: boolean; background: boolean }>
   ) => void;
@@ -41,6 +42,7 @@ export interface LayoutStore {
   setParallaxStart: (start: { x: number; y: number }) => void;
   setParallaxOffset: (offset: { x: number; y: number }) => void;
   resetParallax: () => void;
+  setShowDebug: (showDebug: boolean) => void;
 }
 
 export type ChatOption =

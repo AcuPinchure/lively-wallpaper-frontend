@@ -5,6 +5,7 @@ import ParallaxArea from "./layout/ParallaxArea";
 import StatusBarHeightConfig from "./config/StatusBarHeightConfig";
 import ActionAreaHeightConfig from "./config/ActionAreaHeightConfig";
 import MarginXConfig from "./config/MarginXConfig";
+import DebugInfo from "./DebugInfo";
 
 const Layout: React.FC = () => {
   return (
@@ -15,6 +16,7 @@ const Layout: React.FC = () => {
       <StatusBarHeightConfig />
       <ActionAreaHeightConfig />
       <MarginXConfig />
+      <DebugInfo />
     </Stack>
   );
 };

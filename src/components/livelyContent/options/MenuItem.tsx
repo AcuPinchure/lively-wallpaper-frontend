@@ -45,7 +45,7 @@ const MenuItem: React.FC<MenuItemProps> = ({
         onClick={onClick}
         sx={{
           height: "36px",
-          width: "170px",
+          width: "180px",
           borderRadius: "18px",
           bgcolor: active ? "secondary.main" : "background.paper",
           color: active ? "text.secondary" : "text.primary",

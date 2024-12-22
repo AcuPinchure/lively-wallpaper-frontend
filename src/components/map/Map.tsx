@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import useLayoutStore from "@/store/useLayoutStore";
 import { Box, Stack } from "@mui/material";
 import { MapContainer, TileLayer } from "react-leaflet";
@@ -25,29 +26,24 @@ const Map: React.FC = () => {
 
   useEffect(() => {
     if (configMode === null) {
-      const locationCoords: [number, number] = [
-        parseFloat(LOCATION_DATA[backgroundData.location].lat),
-        parseFloat(LOCATION_DATA[backgroundData.location].lng),
-      ];
-      setMarkers([
-        {
-          name: backgroundData.location,
-          isHere: true,
-          lat: locationCoords[0],
-          lng: locationCoords[1],
-        },
-      ]);
-      setLoading(false);
-      fitBounds();
+      setTimeout(() => {
+        const locationCoords: [number, number] = [
+          parseFloat(LOCATION_DATA[backgroundData.location].lat),
+          parseFloat(LOCATION_DATA[backgroundData.location].lng),
+        ];
+        setMarkers([
+          {
+            name: backgroundData.location,
+            isHere: true,
+            lat: locationCoords[0],
+            lng: locationCoords[1],
+          },
+        ]);
+        setLoading(false);
+        fitBounds();
+      }, 1000);
     }
-  }, [
-    backgroundPath,
-    backgroundData,
-    setMarkers,
-    fitBounds,
-    setLoading,
-    configMode,
-  ]);
+  }, [configMode]);
 
   return (
     <Box

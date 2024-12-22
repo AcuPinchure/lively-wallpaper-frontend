@@ -19,6 +19,7 @@ const useLayoutStore = create<LayoutStore>((set) => ({
     x: 0,
     y: 0,
   },
+  showDebug: false,
   setLoading: (loading) =>
     set((state) => ({ loading: { ...state.loading, ...loading } })),
   setDoNotDisturb: (value) => set({ doNotDisturb: value }),
@@ -51,6 +52,7 @@ const useLayoutStore = create<LayoutStore>((set) => ({
         y: 0,
       },
     }),
+  setShowDebug: (showDebug) => set({ showDebug }),
 }));
 
 export default useLayoutStore;

@@ -31,12 +31,12 @@ const MapViewController: React.FC = () => {
         icon: new L.Icon(
           marker.isHere
             ? {
-                iconUrl: "/public/logo/bushiroad.png",
+                iconUrl: "/logo/bushiroad.png",
                 iconSize: [300 / 6, 357 / 6],
                 iconAnchor: [300 / 10, 357 / 6],
               }
             : {
-                iconUrl: "/public/logo/marker.png",
+                iconUrl: "/logo/marker.png",
                 iconSize: [300 / 16, 357 / 16],
                 iconAnchor: [10, 17],
               }

@@ -62,8 +62,8 @@
         display: inline-block;
       }
       #map {
-        height: 800px;
-        width: 100%;
+        height: 569px;
+        width: 384px;
       }
     </style>
   </head>
@@ -221,6 +221,7 @@
         );
         const select = document.getElementById("choose-location");
         const key = select.value;
+        console.log(key);
         const item = Object.values(bGData).find(
           (item) => item.location === key
         );
