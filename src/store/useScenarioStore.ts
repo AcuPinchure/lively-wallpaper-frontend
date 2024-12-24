@@ -1,15 +1,25 @@
 import { create } from "zustand";
 import { ScenarioStore } from "./types";
 
+const initData = JSON.parse(localStorage.getItem("initStore")!)
+  .scenario as Omit<
+  ScenarioStore,
+  | "updateScenario"
+  | "setCurrentDress"
+  | "setCurrentBackground"
+  | "setDressOverwrite"
+  | "setBackgroundOverwrite"
+>;
+
 const useScenarioStore = create<ScenarioStore>((set) => ({
-  schedule: null,
-  season: null,
-  temperature: null,
-  updateTime: 0,
-  currDress: null,
-  dressOverwrite: null,
-  currBackground: null,
-  backgroundOverwrite: null,
+  schedule: initData.schedule,
+  season: initData.season,
+  temperature: initData.temperature,
+  updateTime: initData.updateTime,
+  currDress: initData.currDress,
+  dressOverwrite: initData.dressOverwrite,
+  currBackground: initData.currBackground,
+  backgroundOverwrite: initData.backgroundOverwrite,
   updateScenario: () => set({ updateTime: Date.now() }),
   setCurrentDress: (dress) => set({ currDress: dress }),
   setCurrentBackground: (background) => set({ currBackground: background }),

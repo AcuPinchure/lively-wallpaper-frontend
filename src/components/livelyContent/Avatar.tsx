@@ -73,8 +73,8 @@ const Avatar: React.FC = () => {
   }
 
   function handleOpenDressMenu() {
-    setCurrMessage("咦？前輩要幫我挑衣服？");
-    setExpression("shock");
+    setCurrMessage("安安~");
+    setExpression("default");
     handleDressMenu();
   }
 

@@ -26,7 +26,6 @@ const useMapStore = create<MapStore>((set, get) => ({
       bounds[1][0] += latSize * 0.04;
       bounds[1][1] += lngSize * 0.02;
     }
-    console.log(bounds);
     set({ viewBounds: bounds });
   },
   setLoading: (loading) => set({ loading }),

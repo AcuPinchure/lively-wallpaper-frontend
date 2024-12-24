@@ -1,10 +1,7 @@
 export interface MenuItemProps {
   text: string;
   endIcon?: React.ReactNode;
-  activeSubscriber?: {
-    stateName: "expressionOverwrite" | "dressOverwrite" | "backgroundOverwrite";
-    value: string | null;
-  };
+  active?: boolean;
   onClick?: () => void;
   delay?: number;
 }

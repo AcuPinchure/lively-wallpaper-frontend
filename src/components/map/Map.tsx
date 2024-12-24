@@ -35,6 +35,7 @@ const Map: React.FC = () => {
           {
             name: backgroundData.location,
             isHere: true,
+            isInit: true,
             lat: locationCoords[0],
             lng: locationCoords[1],
           },

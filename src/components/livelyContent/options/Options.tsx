@@ -8,13 +8,7 @@ const Options: React.FC = () => {
 
   const optionComponents = options.map((option, index) => {
     if (option.type === "option") {
-      return (
-        <MenuItem
-          {...option}
-          key={option.text + (option.activeSubscriber?.stateName || "")}
-          delay={index * 50}
-        />
-      );
+      return <MenuItem {...option} key={option.key} delay={index * 50} />;
     } else {
       return <BackButton onClick={option.onClick} key={"back"} />;
     }

@@ -1,25 +1,37 @@
 import { create } from "zustand";
 import { LayoutStore } from "./types";
 
-// all size in pixel
-// these settings are for S23 ultra
+const initData = JSON.parse(localStorage.getItem("initStore")!).layout as Omit<
+  LayoutStore,
+  | "setLoading"
+  | "setDoNotDisturb"
+  | "setConfigMode"
+  | "setStatusBarHeight"
+  | "setMarginX"
+  | "setActionHeight"
+  | "setParallaxStart"
+  | "setParallaxOffset"
+  | "resetParallax"
+  | "setShowDebug"
+>;
+
 const useLayoutStore = create<LayoutStore>((set) => ({
   loading: {
-    sprite: false,
-    background: false,
+    sprite: initData.loading.sprite,
+    background: initData.loading.background,
   },
-  doNotDisturb: false,
-  configMode: null,
-  statusBarHeight: 35,
-  marginX: 10,
-  actionHeight: 255,
+  doNotDisturb: initData.doNotDisturb,
+  configMode: initData.configMode,
+  statusBarHeight: initData.statusBarHeight,
+  marginX: initData.marginX,
+  actionHeight: initData.actionHeight,
   parallax: {
-    startX: 0,
-    startY: 0,
-    x: 0,
-    y: 0,
+    startX: initData.parallax.startX,
+    startY: initData.parallax.startY,
+    x: initData.parallax.x,
+    y: initData.parallax.y,
   },
-  showDebug: false,
+  showDebug: initData.showDebug,
   setLoading: (loading) =>
     set((state) => ({ loading: { ...state.loading, ...loading } })),
   setDoNotDisturb: (value) => set({ doNotDisturb: value }),

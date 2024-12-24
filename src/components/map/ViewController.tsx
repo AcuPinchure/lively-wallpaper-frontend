@@ -29,14 +29,16 @@ const MapViewController: React.FC = () => {
       const markerNameSplit = marker.name.split("/");
       L.marker([marker.lat, marker.lng], {
         icon: new L.Icon(
-          marker.isHere
+          marker.isInit
             ? {
                 iconUrl: "/logo/bushiroad.png",
                 iconSize: [300 / 6, 357 / 6],
                 iconAnchor: [300 / 10, 357 / 6],
               }
             : {
-                iconUrl: "/logo/marker.png",
+                iconUrl: marker.isHere
+                  ? "/logo/bushiroad.png"
+                  : "/logo/marker.png",
                 iconSize: [300 / 16, 357 / 16],
                 iconAnchor: [10, 17],
               }
@@ -45,14 +47,12 @@ const MapViewController: React.FC = () => {
         .addTo(map)
         .bindTooltip(markerNameSplit[markerNameSplit.length - 1], {
           direction: "top",
-          offset: marker.isHere ? [0, -50] : [0, -5],
+          offset: marker.isInit ? [0, -50] : [0, -5],
           opacity: 1,
           permanent: true,
         })
         .on("click", () => {
-          if (!marker.isHere) {
-            loadMarkerFromLocation(marker.name);
-          }
+          loadMarkerFromLocation(marker.name);
         });
     });
   }, [markers, map]);

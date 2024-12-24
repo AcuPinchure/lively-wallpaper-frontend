@@ -47,15 +47,10 @@ export interface LayoutStore {
 
 export type ChatOption =
   | {
+      key: string;
       type: "option";
       text: string;
-      activeSubscriber?: {
-        stateName:
-          | "expressionOverwrite"
-          | "dressOverwrite"
-          | "backgroundOverwrite";
-        value: string | null;
-      };
+      active: boolean;
       endIcon?: React.ReactNode;
       onClick: () => void;
     }
@@ -106,6 +101,7 @@ export interface ScenarioStore {
 interface MarkerData {
   name: string;
   isHere: boolean;
+  isInit: boolean;
   lat: number;
   lng: number;
 }

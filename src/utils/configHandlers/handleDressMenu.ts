@@ -1,7 +1,11 @@
 import useChatStore from "@/store/useChatStore";
 import useLayoutStore from "@/store/useLayoutStore";
 import useScenarioStore from "@/store/useScenarioStore";
-import { SPRITE_DRESS_MAP, SPRITE_DRESS_NAMES } from "../constants";
+import {
+  SPRITE_DATA,
+  SPRITE_SCHEDULE_MAP,
+  SPRITE_TEMPERATURE_MAP,
+} from "../constants";
 import { ChatOption } from "@/store/types";
 
 const { setCurrMessage, setExpression, setOptions, setExpressionOverwrite } =
@@ -11,70 +15,33 @@ const { setDressOverwrite } = useScenarioStore.getState();
 
 const { setConfigMode } = useLayoutStore.getState();
 
+function listSchedule(sprite_data: typeof SPRITE_DATA) {
+  const schedules = new Set<string>();
+  Object.values(sprite_data).forEach((data) => {
+    data.schedule.forEach((schedule) => schedules.add(schedule));
+  });
+  return Array.from(schedules);
+}
+
 export default function handleDressMenu() {
   setConfigMode("dress");
   setOptions([
     {
+      key: "face",
       type: "option",
       text: "變更表情",
+      active: false,
       onClick: handleExpressionMenu,
     },
     {
+      key: "dress",
       type: "option",
-      text: "自動",
-      activeSubscriber: {
-        stateName: "dressOverwrite",
-        value: null,
-      },
+      text: "變更服裝",
+      active: false,
       onClick: () => {
-        setDressOverwrite(null);
-        setExpression("default");
-        setCurrMessage("讓我自己換衣服吧~");
-      },
-    },
-    {
-      type: "option",
-      text: "制服",
-      onClick: () => {
-        setCurrMessage("上課囉~");
-        setExpression("default");
-        handleUniform();
-      },
-    },
-    {
-      type: "option",
-      text: "社團",
-      onClick: () => {
-        setCurrMessage("好想趕快見到同好會的大家~");
-        setExpression("glad");
-        handleClub();
-      },
-    },
-    {
-      type: "option",
-      text: "休閒",
-      onClick: () => {
-        setCurrMessage("衣服選擇障礙中...");
-        setExpression("sad");
-        handleCasual();
-      },
-    },
-    {
-      type: "option",
-      text: "居家",
-      onClick: () => {
-        setCurrMessage("我洗好澡了~");
-        setExpression("default");
-        handleHome();
-      },
-    },
-    {
-      type: "option",
-      text: "玩樂",
-      onClick: () => {
-        setCurrMessage("今天要去哪裡玩呢~");
-        setExpression("glad");
-        handlePlay();
+        setCurrMessage("咦？前輩幫我挑衣服嗎？");
+        setExpression("shock");
+        handleScheduleMenu();
       },
     },
     {
@@ -82,6 +49,128 @@ export default function handleDressMenu() {
       onClick: handleCloseDressMenu,
     },
   ]);
+}
+
+function handleScheduleMenu() {
+  const currDressOverwrite = useScenarioStore.getState().dressOverwrite;
+
+  setOptions([
+    {
+      key: "auto-dress",
+      type: "option",
+      text: "自動",
+      active: currDressOverwrite === null,
+      onClick: () => {
+        setDressOverwrite(null);
+        setExpression("default");
+        setCurrMessage("讓我自己換衣服吧~");
+        handleScheduleMenu();
+      },
+    },
+    ...listSchedule(SPRITE_DATA).map((schedule) => {
+      return {
+        key: schedule,
+        type: "option",
+        text: SPRITE_SCHEDULE_MAP[schedule as keyof typeof SPRITE_SCHEDULE_MAP],
+        active:
+          SPRITE_DATA[currDressOverwrite || ""]?.schedule.includes(schedule) ||
+          false,
+        onClick: () => handleSelectSchedule(schedule),
+      } as ChatOption;
+    }),
+    {
+      type: "back",
+      onClick: handleDressMenu,
+    },
+  ]);
+}
+
+function handleSelectSchedule(schedule: string) {
+  const currDressOverwrite = useScenarioStore.getState().dressOverwrite;
+
+  // count all dress with the selected schedule
+  const dressOfSchedule = Object.values(SPRITE_DATA).filter((data) =>
+    data.schedule.includes(schedule)
+  );
+
+  // if dress count <= 7, show all dress
+  if (dressOfSchedule.length <= 7) {
+    setOptions([
+      ...dressOfSchedule.map((data) => {
+        return {
+          key: data.file_name,
+          type: "option",
+          text: data.name,
+          active: currDressOverwrite === data.file_name,
+          onClick: () => {
+            handleSelectDress(data.file_name);
+            handleSelectSchedule(schedule);
+          },
+        } as ChatOption;
+      }),
+      {
+        type: "back",
+        onClick: handleScheduleMenu,
+      },
+    ]);
+  } else {
+    // if dress count > 7, show temperature options
+    const temperatures = new Set<string>();
+    dressOfSchedule.forEach((data) => {
+      data.temperature.forEach((temperature) => temperatures.add(temperature));
+    });
+    setOptions([
+      ...Array.from(temperatures).map((temperature) => {
+        return {
+          key: `${schedule}-${temperature}`,
+          type: "option",
+          text: SPRITE_TEMPERATURE_MAP[
+            temperature as keyof typeof SPRITE_TEMPERATURE_MAP
+          ],
+          active: false,
+          onClick: () => handleSelectTemperature(schedule, temperature),
+        } as ChatOption;
+      }),
+      {
+        type: "back",
+        onClick: handleScheduleMenu,
+      },
+    ]);
+  }
+}
+
+function handleSelectTemperature(schedule: string, temperature: string) {
+  const currDressOverwrite = useScenarioStore.getState().dressOverwrite;
+
+  const dressOfTemperature = Object.values(SPRITE_DATA).filter(
+    (data) =>
+      data.schedule.includes(schedule) && data.temperature.includes(temperature)
+  );
+
+  setOptions([
+    ...dressOfTemperature.map((data) => {
+      return {
+        key: data.file_name,
+        type: "option",
+        text: data.name,
+        active: currDressOverwrite === data.file_name,
+        onClick: () => {
+          handleSelectDress(data.file_name);
+          handleSelectTemperature(schedule, temperature);
+        },
+      } as ChatOption;
+    }),
+    {
+      type: "back",
+      onClick: () => handleSelectSchedule(schedule),
+    },
+  ]);
+}
+
+function handleSelectDress(dress: string) {
+  setDressOverwrite(dress);
+  setExpression("glad");
+  setCurrMessage("今天穿這件嗎？好開心~");
 }
 
 function handleCloseDressMenu() {
@@ -92,76 +181,66 @@ function handleCloseDressMenu() {
 }
 
 function handleExpressionMenu() {
+  const currExpressionOverwrite = useChatStore.getState().expressionOverwrite;
+
   setCurrMessage("今天心情如何？");
   setExpression("default");
   setOptions([
     {
+      key: "auto-expression",
       type: "option",
       text: "自動",
-      activeSubscriber: {
-        stateName: "expressionOverwrite",
-        value: null,
-      },
+      active: currExpressionOverwrite === null,
       onClick: () => {
         setExpressionOverwrite(null);
         setCurrMessage("嘻嘻~");
       },
     },
     {
+      key: "glad",
       type: "option",
       text: "開心",
-      activeSubscriber: {
-        stateName: "expressionOverwrite",
-        value: "glad",
-      },
+      active: currExpressionOverwrite === "glad",
       onClick: () => {
         setExpressionOverwrite("glad");
         setCurrMessage("哇啊~");
       },
     },
     {
+      key: "sad",
       type: "option",
       text: "難過",
-      activeSubscriber: {
-        stateName: "expressionOverwrite",
-        value: "sad",
-      },
+      active: currExpressionOverwrite === "sad",
       onClick: () => {
         setExpressionOverwrite("sad");
         setCurrMessage("嗚嗚...");
       },
     },
     {
+      key: "angry",
       type: "option",
       text: "生氣",
-      activeSubscriber: {
-        stateName: "expressionOverwrite",
-        value: "angry",
-      },
+      active: currExpressionOverwrite === "angry",
       onClick: () => {
         setExpressionOverwrite("angry");
         setCurrMessage("喂！！");
       },
     },
     {
+      key: "shock",
       type: "option",
       text: "驚訝",
-      activeSubscriber: {
-        stateName: "expressionOverwrite",
-        value: "shock",
-      },
+      active: currExpressionOverwrite === "shock",
       onClick: () => {
         setExpressionOverwrite("shock");
         setCurrMessage("嗚誒！？");
       },
     },
     {
+      key: "default",
       type: "option",
       text: "預設",
-      activeSubscriber: {
-        stateName: "expressionOverwrite",
-        value: "default",
-      },
+      active: currExpressionOverwrite === "default",
       onClick: () => {
         setExpressionOverwrite("default");
         setCurrMessage("嗨~");
@@ -170,246 +249,6 @@ function handleExpressionMenu() {
     {
       type: "back",
       onClick: handleDressMenu,
-    },
-  ]);
-}
-
-function handleUniform() {
-  const uniforms = [
-    ...SPRITE_DRESS_MAP.school.summer,
-    ...SPRITE_DRESS_MAP.school.winter,
-    ...SPRITE_DRESS_MAP.school.winter_snow,
-  ];
-  setOptions([
-    ...uniforms.map((uniform) => {
-      const fileNameWithoutExt = uniform.split(".")[0];
-      const dressName =
-        SPRITE_DRESS_NAMES[
-          fileNameWithoutExt as keyof typeof SPRITE_DRESS_NAMES
-        ];
-      return {
-        type: "option",
-        text: dressName,
-        activeSubscriber: {
-          stateName: "dressOverwrite",
-          value: uniform,
-        },
-        onClick: () => {
-          setDressOverwrite(uniform);
-          setExpression("glad");
-          setCurrMessage("今天穿這件嗎？好開心~");
-        },
-      } as ChatOption;
-    }),
-    {
-      type: "back",
-      onClick: handleDressMenu,
-    },
-  ]);
-}
-
-function handleClub() {
-  const clubs = Array.from(
-    new Set([
-      ...SPRITE_DRESS_MAP.club.hot,
-      ...SPRITE_DRESS_MAP.club.warm,
-      ...SPRITE_DRESS_MAP.club.cool,
-      ...SPRITE_DRESS_MAP.club.cold,
-    ])
-  );
-  setOptions([
-    ...clubs.map((club) => {
-      const fileNameWithoutExt = club.split(".")[0];
-      const dressName =
-        SPRITE_DRESS_NAMES[
-          fileNameWithoutExt as keyof typeof SPRITE_DRESS_NAMES
-        ];
-      return {
-        type: "option",
-        text: dressName,
-        activeSubscriber: {
-          stateName: "dressOverwrite",
-          value: club,
-        },
-        onClick: () => {
-          setDressOverwrite(club);
-          setExpression("glad");
-          setCurrMessage("今天穿這件嗎？好開心~");
-        },
-      } as ChatOption;
-    }),
-    {
-      type: "back",
-      onClick: handleDressMenu,
-    },
-  ]);
-}
-
-function handleHome() {
-  const homes = Array.from(
-    new Set([
-      ...SPRITE_DRESS_MAP.home.hot,
-      ...SPRITE_DRESS_MAP.home.warm,
-      ...SPRITE_DRESS_MAP.home.cool,
-      ...SPRITE_DRESS_MAP.home.cold,
-    ])
-  );
-  setOptions([
-    ...homes.map((home) => {
-      const fileNameWithoutExt = home.split(".")[0];
-      const dressName =
-        SPRITE_DRESS_NAMES[
-          fileNameWithoutExt as keyof typeof SPRITE_DRESS_NAMES
-        ];
-      return {
-        type: "option",
-        text: dressName,
-        activeSubscriber: {
-          stateName: "dressOverwrite",
-          value: home,
-        },
-        onClick: () => {
-          setDressOverwrite(home);
-          setExpression("glad");
-          setCurrMessage("今天穿這件嗎？好開心~");
-        },
-      } as ChatOption;
-    }),
-    {
-      type: "back",
-      onClick: handleDressMenu,
-    },
-  ]);
-}
-
-function handleCasual() {
-  setOptions([
-    {
-      type: "option",
-      text: "熱爆...",
-      onClick: () => {
-        loadCasualTemperature("hot");
-      },
-    },
-    {
-      type: "option",
-      text: "挺溫暖",
-      onClick: () => {
-        loadCasualTemperature("warm");
-      },
-    },
-    {
-      type: "option",
-      text: "真涼爽",
-      onClick: () => {
-        loadCasualTemperature("cool");
-      },
-    },
-    {
-      type: "option",
-      text: "冷爆...",
-      onClick: () => {
-        loadCasualTemperature("cold");
-      },
-    },
-    {
-      type: "back",
-      onClick: handleDressMenu,
-    },
-  ]);
-}
-
-function loadCasualTemperature(temperature: "hot" | "warm" | "cool" | "cold") {
-  setOptions([
-    ...SPRITE_DRESS_MAP.casual[temperature].map((casual) => {
-      const fileNameWithoutExt = casual.split(".")[0];
-      const dressName =
-        SPRITE_DRESS_NAMES[
-          fileNameWithoutExt as keyof typeof SPRITE_DRESS_NAMES
-        ];
-      return {
-        type: "option",
-        text: dressName,
-        activeSubscriber: {
-          stateName: "dressOverwrite",
-          value: casual,
-        },
-        onClick: () => {
-          setDressOverwrite(casual);
-          setExpression("glad");
-          setCurrMessage("今天穿這件嗎？好開心~");
-        },
-      } as ChatOption;
-    }),
-    {
-      type: "back",
-      onClick: handleCasual,
-    },
-  ]);
-}
-
-function handlePlay() {
-  setOptions([
-    {
-      type: "option",
-      text: "熱爆...",
-      onClick: () => {
-        loadPlayTemperature("hot");
-      },
-    },
-    {
-      type: "option",
-      text: "挺溫暖",
-      onClick: () => {
-        loadPlayTemperature("warm");
-      },
-    },
-    {
-      type: "option",
-      text: "真涼爽",
-      onClick: () => {
-        loadPlayTemperature("cool");
-      },
-    },
-    {
-      type: "option",
-      text: "冷爆...",
-      onClick: () => {
-        loadPlayTemperature("cold");
-      },
-    },
-    {
-      type: "back",
-      onClick: handleDressMenu,
-    },
-  ]);
-}
-
-function loadPlayTemperature(temperature: "hot" | "warm" | "cool" | "cold") {
-  setOptions([
-    ...SPRITE_DRESS_MAP.play[temperature].map((play) => {
-      const fileNameWithoutExt = play.split(".")[0];
-      const dressName =
-        SPRITE_DRESS_NAMES[
-          fileNameWithoutExt as keyof typeof SPRITE_DRESS_NAMES
-        ];
-      return {
-        type: "option",
-        text: dressName,
-        activeSubscriber: {
-          stateName: "dressOverwrite",
-          value: play,
-        },
-        onClick: () => {
-          setDressOverwrite(play);
-          setExpression("glad");
-          setCurrMessage("今天穿這件嗎？好開心~");
-        },
-      } as ChatOption;
-    }),
-    {
-      type: "back",
-      onClick: handlePlay,
     },
   ]);
 }

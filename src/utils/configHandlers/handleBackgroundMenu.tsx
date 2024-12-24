@@ -14,25 +14,28 @@ const { setConfigMode } = useLayoutStore.getState();
 const { setMarkers, fitBounds, setLoading } = useMapStore.getState();
 
 export default function handleBackgroundMenu() {
+  const currBackgroundOverwrite =
+    useScenarioStore.getState().backgroundOverwrite;
+
   setConfigMode("background");
   setCurrMessage("前輩要帶我去哪裡~");
   setExpression("default");
   setOptions([
     {
+      key: "background-auto",
       type: "option",
       text: "自動",
-      activeSubscriber: {
-        stateName: "backgroundOverwrite",
-        value: null,
-      },
+      active: currBackgroundOverwrite === null,
       onClick: () => {
         setBackgroundOverwrite(null);
         setCurrMessage("今天換你跟我走！");
       },
     },
     {
+      key: "background-select",
       type: "option",
       text: "選擇地點",
+      active: currBackgroundOverwrite !== null,
       onClick: () => loadMarkerFromLocation(""),
     },
     {
@@ -50,6 +53,11 @@ function handleCloseBackgroundMenu() {
 }
 
 export function loadMarkerFromLocation(location: string) {
+  const currBackgroundOverwrite =
+    useScenarioStore.getState().backgroundOverwrite;
+
+  const currBackground = useScenarioStore.getState().currBackground;
+
   const backOption = {
     type: "back",
     onClick: () => {
@@ -75,7 +83,11 @@ export function loadMarkerFromLocation(location: string) {
         const locationData = LOCATION_DATA[loc as keyof typeof LOCATION_DATA];
         return {
           name: loc,
-          isHere: false,
+          isHere:
+            BACKGROUND_DATA[
+              currBackgroundOverwrite || currBackground || ""
+            ]?.location.startsWith(loc) || false,
+          isInit: false,
           lat: parseFloat(locationData.lat),
           lng: parseFloat(locationData.lng),
         };
@@ -89,7 +101,6 @@ export function loadMarkerFromLocation(location: string) {
         loc.startsWith(location) &&
         loc.split("/").length === locationSplit.length + 1
     );
-    console.log(childLocations);
     if (childLocations.length === 0) {
       setLoading(true);
       const backgroundsOfLocation = Object.values(BACKGROUND_DATA).filter(
@@ -99,8 +110,10 @@ export function loadMarkerFromLocation(location: string) {
         ...backgroundsOfLocation.map(
           (background) =>
             ({
+              key: background.file_name,
               type: "option",
               text: background.name,
+              active: background.file_name === currBackgroundOverwrite,
               onClick: () => {
                 setBackgroundOverwrite(background.file_name);
                 handleCloseBackgroundMenu();
@@ -116,7 +129,11 @@ export function loadMarkerFromLocation(location: string) {
         const locationData = LOCATION_DATA[loc as keyof typeof LOCATION_DATA];
         return {
           name: loc,
-          isHere: false,
+          isHere:
+            BACKGROUND_DATA[
+              currBackgroundOverwrite || currBackground || ""
+            ]?.location.startsWith(loc) || false,
+          isInit: false,
           lat: parseFloat(locationData.lat),
           lng: parseFloat(locationData.lng),
         };

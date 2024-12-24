@@ -6,43 +6,47 @@ const { setCurrMessage, setExpression, setOptions } = useChatStore.getState();
 const { setConfigMode, setShowDebug } = useLayoutStore.getState();
 
 export default function handleUIMenu() {
+  const showDebug = useLayoutStore.getState().showDebug;
+
   setConfigMode("UI");
   setCurrMessage("你想調整什麼呢？");
   setExpression("default");
   setOptions([
     {
+      key: "status-bar",
       type: "option",
       text: "狀態欄高度",
+      active: false,
       onClick: () => {
         setConfigMode("statusBar");
       },
     },
     {
+      key: "action-bar",
       type: "option",
       text: "桌面高度",
+      active: false,
       onClick: () => {
         setConfigMode("actionHeight");
       },
     },
     {
+      key: "margin-x",
       type: "option",
       text: "兩側邊界寬度",
+      active: false,
       onClick: () => {
         setConfigMode("marginX");
       },
     },
     {
+      key: "debug",
       type: "option",
       text: "顯示Debug資訊",
+      active: showDebug,
       onClick: () => {
-        setShowDebug(true);
-      },
-    },
-    {
-      type: "option",
-      text: "隱藏Debug資訊",
-      onClick: () => {
-        setShowDebug(false);
+        setShowDebug(!showDebug);
+        handleUIMenu();
       },
     },
     {

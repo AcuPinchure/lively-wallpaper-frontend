@@ -1,31 +1,16 @@
 import { Box, Button } from "@mui/material";
 import { MenuItemProps } from "./types";
-import useScenarioStore from "@/store/useScenarioStore";
-import useChatStore from "@/store/useChatStore";
 import { useEffect, useState } from "react";
 import { CUSTOM_EASE } from "@/utils/constants";
 
 const MenuItem: React.FC<MenuItemProps> = ({
   text,
   endIcon,
-  activeSubscriber,
+  active,
   onClick,
   delay = 0,
 }) => {
   const [isSlidingOut, setIsSlidingOut] = useState(true);
-
-  const { dressOverwrite, backgroundOverwrite } = useScenarioStore();
-  const { expressionOverwrite } = useChatStore();
-
-  const SUBSCRIBE_MAP = {
-    expressionOverwrite,
-    dressOverwrite,
-    backgroundOverwrite,
-  };
-
-  const active = activeSubscriber
-    ? SUBSCRIBE_MAP[activeSubscriber.stateName] === activeSubscriber.value
-    : false;
 
   useEffect(() => {
     const timeout = setTimeout(() => {

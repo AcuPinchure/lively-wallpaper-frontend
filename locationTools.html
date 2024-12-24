@@ -62,8 +62,8 @@
         display: inline-block;
       }
       #map {
-        height: 569px;
-        width: 384px;
+        height: 500px;
+        width: 100%;
       }
     </style>
   </head>
@@ -221,9 +221,8 @@
         );
         const select = document.getElementById("choose-location");
         const key = select.value;
-        console.log(key);
-        const item = Object.values(bGData).find(
-          (item) => item.location === key
+        const item = Object.values(bGData).find((item) =>
+          item.location.startsWith(key)
         );
         const preview = document.getElementById("preview");
         preview.src = "/public/background/" + item.file_name;
