@@ -127,7 +127,10 @@ function handleSelectSchedule(schedule: string) {
           text: SPRITE_TEMPERATURE_MAP[
             temperature as keyof typeof SPRITE_TEMPERATURE_MAP
           ],
-          active: false,
+          active:
+            SPRITE_DATA[currDressOverwrite || ""]?.temperature.includes(
+              temperature
+            ),
           onClick: () => handleSelectTemperature(schedule, temperature),
         } as ChatOption;
       }),
