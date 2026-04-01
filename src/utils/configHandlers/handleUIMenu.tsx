@@ -50,6 +50,15 @@ export default function handleUIMenu() {
       },
     },
     {
+      key: "reload",
+      type: "option",
+      text: "強制重新載入",
+      active: false,
+      onClick: () => {
+        window.location.reload();
+      },
+    },
+    {
       type: "back",
       onClick: handleCloseDressMenu,
     },

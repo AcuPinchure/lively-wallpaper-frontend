@@ -1,7 +1,10 @@
+import { BackgroundData, LocationData } from "./types";
+import { SpriteData, TemperatureData } from "./types";
+
 export const SPRITE_DRESS_URL =
-  "https://file.acupinchure.com/LivelyAssets/sprite/dress";
+  "https://lively.acupinchure.com/sprite/shizuku/dress";
 export const SPRITE_FACE_URL =
-  "https://file.acupinchure.com/LivelyAssets/sprite/face";
+  "https://lively.acupinchure.com/sprite/shizuku/face";
 
 // export const SPRITE_DRESS_URL = "/sprite/dress";
 // export const SPRITE_FACE_URL = "/sprite/face";
@@ -16,8 +19,7 @@ export const SPRITE_FACE_MAP = {
 
 export const FALLBACK_SPRITE_DRESS = "/fallback/dress.png";
 
-export const BACKGROUND_URL =
-  "https://file.acupinchure.com/LivelyAssets/background";
+export const BACKGROUND_URL = "https://lively.acupinchure.com/background";
 
 // export const BACKGROUND_URL = "/background";
 
@@ -32,11 +34,47 @@ export const SCENARIO_MAP = {
 };
 
 export {
-  SPRITE_DATA,
   SPRITE_SCHEDULE_MAP,
   SPRITE_TEMPERATURE_MAP,
-} from "./spriteData";
+} from "./i18n";
 
 export const CUSTOM_EASE = "cubic-bezier(.47,0,.08,.99)";
 
-export { BACKGROUND_DATA, LOCATION_DATA } from "./backgroundData";
+// range: 0 ~ 1
+export const BACKGROUND_SCHEDULE_LEAVE_FACTOR = {
+  school_break: 0.6,
+  club: 0.4,
+  stay: 0.4,
+  jog: 0.5,
+  home: 0,
+  school_gate: 0,
+  class: 0,
+  play: 0.6,
+  play_session: 0.2,
+  school_commute: 0.6,
+  casual: 0.8,
+  commute: 0.6,
+};
+
+
+export const BACKGROUND_DATA = JSON.parse(
+  window.localStorage.getItem("backgroundData")!,
+) as BackgroundData;
+
+export const LOCATION_DATA = JSON.parse(
+  window.localStorage.getItem("locationData")!,
+) as LocationData;
+
+export const SCHEDULE_DATA = JSON.parse(
+  window.localStorage.getItem("scheduleData")!,
+) as LocationData;
+
+
+export const SPRITE_DATA = JSON.parse(
+  window.localStorage.getItem("spriteData")!
+) as SpriteData;
+
+export const TEMPERATURE_DATA = JSON.parse(
+  window.localStorage.getItem("temperatureData")!
+) as TemperatureData;
+
