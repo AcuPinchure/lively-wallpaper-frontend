@@ -1,12 +1,15 @@
 import useChatStore from "@/store/useChatStore";
 import useLayoutStore from "@/store/useLayoutStore";
 import useScenarioStore from "@/store/useScenarioStore";
-import {
-  SPRITE_DATA,
-  SPRITE_SCHEDULE_MAP,
-  SPRITE_TEMPERATURE_MAP,
-} from "../constants";
+import { SPRITE_DATA } from "@/utils/constants";
 import { ChatOption } from "@/store/types";
+import {
+  getSpriteById,
+  getSpritesByScheduleTag,
+  getSpritesByScheduleAndTemp,
+  getScheduleTagName,
+  getTemperatureName,
+} from "@/utils/dataHelpers";
 
 const { setCurrMessage, setExpression, setOptions, setExpressionOverwrite } =
   useChatStore.getState();
@@ -15,12 +18,12 @@ const { setDressOverwrite } = useScenarioStore.getState();
 
 const { setConfigMode } = useLayoutStore.getState();
 
-function listSchedule(sprite_data: typeof SPRITE_DATA) {
-  const schedules = new Set<string>();
-  Object.values(sprite_data).forEach((data) => {
-    data.schedule.forEach((schedule) => schedules.add(schedule));
+function listScheduleTagIds(): number[] {
+  const tagIds = new Set<number>();
+  Object.values(SPRITE_DATA).forEach((sprite) => {
+    sprite.schedule.forEach((id) => tagIds.add(id));
   });
-  return Array.from(schedules);
+  return Array.from(tagIds);
 }
 
 export default function handleDressMenu() {
@@ -53,6 +56,9 @@ export default function handleDressMenu() {
 
 function handleScheduleMenu() {
   const currDressOverwrite = useScenarioStore.getState().dressOverwrite;
+  const currSprite = currDressOverwrite
+    ? getSpriteById(currDressOverwrite)
+    : null;
 
   setOptions([
     {
@@ -67,15 +73,13 @@ function handleScheduleMenu() {
         handleScheduleMenu();
       },
     },
-    ...listSchedule(SPRITE_DATA).map((schedule) => {
+    ...listScheduleTagIds().map((scheduleId) => {
       return {
-        key: schedule,
+        key: `schedule-${scheduleId}`,
         type: "option",
-        text: SPRITE_SCHEDULE_MAP[schedule as keyof typeof SPRITE_SCHEDULE_MAP],
-        active:
-          SPRITE_DATA[currDressOverwrite || ""]?.schedule.includes(schedule) ||
-          false,
-        onClick: () => handleSelectSchedule(schedule),
+        text: getScheduleTagName(scheduleId),
+        active: currSprite?.schedule.includes(scheduleId) || false,
+        onClick: () => handleSelectSchedule(scheduleId),
       } as ChatOption;
     }),
     {
@@ -85,26 +89,22 @@ function handleScheduleMenu() {
   ]);
 }
 
-function handleSelectSchedule(schedule: string) {
+function handleSelectSchedule(scheduleId: number) {
   const currDressOverwrite = useScenarioStore.getState().dressOverwrite;
 
-  // count all dress with the selected schedule
-  const dressOfSchedule = Object.values(SPRITE_DATA).filter((data) =>
-    data.schedule.includes(schedule)
-  );
+  const dressOfSchedule = getSpritesByScheduleTag(scheduleId);
 
-  // if dress count <= 7, show all dress
   if (dressOfSchedule.length <= 7) {
     setOptions([
-      ...dressOfSchedule.map((data) => {
+      ...dressOfSchedule.map((sprite) => {
         return {
-          key: data.file_name,
+          key: `sprite-${sprite.id}`,
           type: "option",
-          text: data.name,
-          active: currDressOverwrite === data.file_name,
+          text: sprite.name,
+          active: currDressOverwrite === sprite.id,
           onClick: () => {
-            handleSelectDress(data.file_name);
-            handleSelectSchedule(schedule);
+            handleSelectDress(sprite.id);
+            handleSelectSchedule(scheduleId);
           },
         } as ChatOption;
       }),
@@ -114,24 +114,21 @@ function handleSelectSchedule(schedule: string) {
       },
     ]);
   } else {
-    // if dress count > 7, show temperature options
-    const temperatures = new Set<string>();
-    dressOfSchedule.forEach((data) => {
-      data.temperature.forEach((temperature) => temperatures.add(temperature));
+    const tempIds = new Set<number>();
+    dressOfSchedule.forEach((sprite) => {
+      sprite.temperature.forEach((id) => tempIds.add(id));
     });
     setOptions([
-      ...Array.from(temperatures).map((temperature) => {
+      ...Array.from(tempIds).map((tempId) => {
+        const currSprite = currDressOverwrite
+          ? getSpriteById(currDressOverwrite)
+          : null;
         return {
-          key: `${schedule}-${temperature}`,
+          key: `temp-${scheduleId}-${tempId}`,
           type: "option",
-          text: SPRITE_TEMPERATURE_MAP[
-            temperature as keyof typeof SPRITE_TEMPERATURE_MAP
-          ],
-          active:
-            SPRITE_DATA[currDressOverwrite || ""]?.temperature.includes(
-              temperature
-            ),
-          onClick: () => handleSelectTemperature(schedule, temperature),
+          text: getTemperatureName(tempId),
+          active: currSprite?.temperature.includes(tempId) || false,
+          onClick: () => handleSelectTemperature(scheduleId, tempId),
         } as ChatOption;
       }),
       {
@@ -142,36 +139,33 @@ function handleSelectSchedule(schedule: string) {
   }
 }
 
-function handleSelectTemperature(schedule: string, temperature: string) {
+function handleSelectTemperature(scheduleId: number, tempId: number) {
   const currDressOverwrite = useScenarioStore.getState().dressOverwrite;
 
-  const dressOfTemperature = Object.values(SPRITE_DATA).filter(
-    (data) =>
-      data.schedule.includes(schedule) && data.temperature.includes(temperature)
-  );
+  const dressOfTemperature = getSpritesByScheduleAndTemp(scheduleId, tempId);
 
   setOptions([
-    ...dressOfTemperature.map((data) => {
+    ...dressOfTemperature.map((sprite) => {
       return {
-        key: data.file_name,
+        key: `sprite-${sprite.id}`,
         type: "option",
-        text: data.name,
-        active: currDressOverwrite === data.file_name,
+        text: sprite.name,
+        active: currDressOverwrite === sprite.id,
         onClick: () => {
-          handleSelectDress(data.file_name);
-          handleSelectTemperature(schedule, temperature);
+          handleSelectDress(sprite.id);
+          handleSelectTemperature(scheduleId, tempId);
         },
       } as ChatOption;
     }),
     {
       type: "back",
-      onClick: () => handleSelectSchedule(schedule),
+      onClick: () => handleSelectSchedule(scheduleId),
     },
   ]);
 }
 
-function handleSelectDress(dress: string) {
-  setDressOverwrite(dress);
+function handleSelectDress(id: number) {
+  setDressOverwrite(id);
   setExpression("glad");
   setCurrMessage("今天穿這件嗎？好開心~");
 }
