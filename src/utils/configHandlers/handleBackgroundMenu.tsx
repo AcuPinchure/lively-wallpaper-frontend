@@ -2,8 +2,14 @@ import useChatStore from "@/store/useChatStore";
 import useLayoutStore from "@/store/useLayoutStore";
 import useScenarioStore from "@/store/useScenarioStore";
 import useMapStore from "@/store/useMapStore";
-import { BACKGROUND_DATA, LOCATION_DATA } from "../backgroundData";
 import { ChatOption } from "@/store/types";
+import {
+  getBackgroundById,
+  getBackgroundsByLocationId,
+  getLocationByName,
+  getLocationChildren,
+  getLocationNameById,
+} from "@/utils/dataHelpers";
 
 const { setCurrMessage, setExpression, setOptions } = useChatStore.getState();
 
@@ -52,93 +58,83 @@ function handleCloseBackgroundMenu() {
   setExpression("default");
 }
 
-export function loadMarkerFromLocation(location: string) {
-  const currBackgroundOverwrite =
-    useScenarioStore.getState().backgroundOverwrite;
+function getCurrentBackgroundLocationName(): string | null {
+  const { backgroundOverwrite, currBackground } = useScenarioStore.getState();
+  const bgId = backgroundOverwrite ?? currBackground;
+  if (bgId === null) return null;
+  const bg = getBackgroundById(bgId);
+  if (!bg) return null;
+  return getLocationNameById(bg.location);
+}
 
-  const currBackground = useScenarioStore.getState().currBackground;
+export function loadMarkerFromLocation(locationPath: string) {
+  const currentLocationName = getCurrentBackgroundLocationName();
 
   const backOption = {
     type: "back",
     onClick: () => {
-      const locationSplit = location.split("/");
-      if (locationSplit.length === 1) {
-        if (location === "") {
+      const pathParts = locationPath.split("/");
+      if (pathParts.length === 1) {
+        if (locationPath === "") {
           handleCloseBackgroundMenu();
         } else {
           loadMarkerFromLocation("");
         }
       } else {
-        loadMarkerFromLocation(locationSplit.slice(0, -1).join("/"));
+        loadMarkerFromLocation(pathParts.slice(0, -1).join("/"));
       }
     },
   } as ChatOption;
-  if (location === "") {
+
+  if (locationPath === "") {
     setOptions([backOption]);
-    const rootLocations = Object.keys(LOCATION_DATA).filter(
-      (loc) => loc.split("/").length === 1
-    );
+    const rootLocations = getLocationChildren("");
     setMarkers(
-      rootLocations.map((loc) => {
-        const locationData = LOCATION_DATA[loc as keyof typeof LOCATION_DATA];
-        return {
-          name: loc,
-          isHere:
-            BACKGROUND_DATA[
-              currBackgroundOverwrite || currBackground || ""
-            ]?.location.startsWith(loc) || false,
-          isInit: false,
-          lat: parseFloat(locationData.lat),
-          lng: parseFloat(locationData.lng),
-        };
-      })
+      rootLocations.map((loc) => ({
+        name: loc.name,
+        isHere: currentLocationName?.startsWith(loc.name) || false,
+        isInit: false,
+        lat: parseFloat(loc.lat),
+        lng: parseFloat(loc.lng),
+      })),
     );
     fitBounds();
   } else {
-    const locationSplit = location.split("/");
-    const childLocations = Object.keys(LOCATION_DATA).filter(
-      (loc) =>
-        loc.startsWith(location) &&
-        loc.split("/").length === locationSplit.length + 1
-    );
+    const childLocations = getLocationChildren(locationPath);
     if (childLocations.length === 0) {
+      // Leaf location — show backgrounds at this location
       setLoading(true);
-      const backgroundsOfLocation = Object.values(BACKGROUND_DATA).filter(
-        (data) => data.location === location
-      );
+      const targetLocation = getLocationByName(locationPath);
+      const backgrounds = getBackgroundsByLocationId(targetLocation.id);
       setOptions([
-        ...backgroundsOfLocation.map(
-          (background) =>
+        ...backgrounds.map(
+          (bg) =>
             ({
-              key: background.file_name,
+              key: `bg-${bg.id}`,
               type: "option",
-              text: background.name,
-              active: background.file_name === currBackgroundOverwrite,
+              text: bg.name,
+              active:
+                bg.id === useScenarioStore.getState().backgroundOverwrite,
               onClick: () => {
-                setBackgroundOverwrite(background.file_name);
+                setBackgroundOverwrite(bg.id);
                 handleCloseBackgroundMenu();
               },
-            } as ChatOption)
+            }) as ChatOption,
         ),
         backOption,
       ]);
     } else {
       setLoading(false);
       setOptions([backOption]);
-      const newMarkers = childLocations.map((loc) => {
-        const locationData = LOCATION_DATA[loc as keyof typeof LOCATION_DATA];
-        return {
-          name: loc,
-          isHere:
-            BACKGROUND_DATA[
-              currBackgroundOverwrite || currBackground || ""
-            ]?.location.startsWith(loc) || false,
+      setMarkers(
+        childLocations.map((loc) => ({
+          name: loc.name,
+          isHere: currentLocationName?.startsWith(loc.name) || false,
           isInit: false,
-          lat: parseFloat(locationData.lat),
-          lng: parseFloat(locationData.lng),
-        };
-      });
-      setMarkers(newMarkers);
+          lat: parseFloat(loc.lat),
+          lng: parseFloat(loc.lng),
+        })),
+      );
       fitBounds();
     }
   }
