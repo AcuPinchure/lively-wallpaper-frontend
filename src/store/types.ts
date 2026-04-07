@@ -83,19 +83,19 @@ export interface ChatStore {
 }
 
 export interface ScenarioStore {
-  schedule: "jog" | "school" | "club" | "casual" | "home" | "play" | null;
-  season: "summer" | "winter" | null;
-  temperature: "hot" | "warm" | "cool" | "cold" | null;
+  schedule: number | null;
+  currMonth: number | null;
+  temperature: number | null;
   updateTime: number;
-  currDress: string | null;
-  dressOverwrite: string | null;
-  currBackground: string | null;
-  backgroundOverwrite: string | null;
+  currDress: number | null;
+  dressOverwrite: number | null;
+  currBackground: number | null;
+  backgroundOverwrite: number | null;
   updateScenario: () => void;
-  setCurrentDress: (dress: string) => void;
-  setCurrentBackground: (background: string) => void;
-  setDressOverwrite: (dress: string | null) => void;
-  setBackgroundOverwrite: (background: string | null) => void;
+  setCurrentDress: (dress: number) => void;
+  setCurrentBackground: (background: number) => void;
+  setDressOverwrite: (dress: number | null) => void;
+  setBackgroundOverwrite: (background: number | null) => void;
 }
 
 interface MarkerData {

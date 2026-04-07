@@ -13,7 +13,7 @@ const initData = JSON.parse(localStorage.getItem("initStore")!)
 
 const useScenarioStore = create<ScenarioStore>((set) => ({
   schedule: initData.schedule,
-  season: initData.season,
+  currMonth: initData.currMonth,
   temperature: initData.temperature,
   updateTime: initData.updateTime,
   currDress: initData.currDress,

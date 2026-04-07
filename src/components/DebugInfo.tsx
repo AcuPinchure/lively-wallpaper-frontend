@@ -66,7 +66,7 @@ const DebugInfo: React.FC = () => {
           scenarioStore:{" "}
           {JSON.stringify({
             schedule: scenarioStore.schedule,
-            season: scenarioStore.season,
+            currMonth: scenarioStore.currMonth,
             temperature: scenarioStore.temperature,
             updateTime: scenarioStore.updateTime,
             currDress: scenarioStore.currDress,
