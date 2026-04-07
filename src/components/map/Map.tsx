@@ -3,10 +3,10 @@ import useLayoutStore from "@/store/useLayoutStore";
 import { Box, Stack } from "@mui/material";
 import { MapContainer, TileLayer } from "react-leaflet";
 import useScenarioStore from "@/store/useScenarioStore";
-import { BACKGROUND_DATA, LOCATION_DATA } from "@/utils/constants";
 import useMapStore from "@/store/useMapStore";
 import { useEffect } from "react";
 import MapViewController from "./ViewController";
+import { getBackgroundById, getLocationById, getLocationNameById } from "@/utils/dataHelpers";
 
 const Map: React.FC = () => {
   const { configMode } = useLayoutStore();
@@ -16,24 +16,20 @@ const Map: React.FC = () => {
 
   const animationStart = configMode === "background";
 
-  const backgroundPath =
-    backgroundOverwrite ||
-    currBackground ||
-    "nijigasaki/home/shizuku/sk4iht_0.jpg";
-
-  const backgroundData =
-    BACKGROUND_DATA[backgroundPath as keyof typeof BACKGROUND_DATA];
+  const bgId = backgroundOverwrite ?? currBackground;
+  const backgroundData = bgId ? getBackgroundById(bgId) : null;
 
   useEffect(() => {
-    if (configMode === null) {
+    if (configMode === null && backgroundData) {
       setTimeout(() => {
+        const location = getLocationById(backgroundData.location);
         const locationCoords: [number, number] = [
-          parseFloat(LOCATION_DATA[backgroundData.location].lat),
-          parseFloat(LOCATION_DATA[backgroundData.location].lng),
+          parseFloat(location.lat),
+          parseFloat(location.lng),
         ];
         setMarkers([
           {
-            name: backgroundData.location,
+            name: getLocationNameById(backgroundData.location),
             isHere: true,
             isInit: true,
             lat: locationCoords[0],
