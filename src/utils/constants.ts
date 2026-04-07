@@ -1,4 +1,4 @@
-import { BackgroundData, LocationData } from "./types";
+import { BackgroundData, LocationData, ScheduleData } from "./types";
 import { SpriteData, TemperatureData } from "./types";
 
 export const SPRITE_DRESS_URL =
@@ -33,10 +33,6 @@ export const SCENARIO_MAP = {
   },
 };
 
-export {
-  SPRITE_SCHEDULE_MAP,
-  SPRITE_TEMPERATURE_MAP,
-} from "./i18n";
 
 export const CUSTOM_EASE = "cubic-bezier(.47,0,.08,.99)";
 
@@ -67,7 +63,7 @@ export const LOCATION_DATA = JSON.parse(
 
 export const SCHEDULE_DATA = JSON.parse(
   window.localStorage.getItem("scheduleData")!,
-) as LocationData;
+) as ScheduleData;
 
 
 export const SPRITE_DATA = JSON.parse(
