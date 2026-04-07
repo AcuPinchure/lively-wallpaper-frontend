@@ -1,5 +1,3 @@
-import { Schedule } from "@mui/icons-material";
-
 interface BackgroundItem {
   id: number;
   name: string;

@@ -17,7 +17,7 @@ const Map: React.FC = () => {
   const animationStart = configMode === "background";
 
   const bgId = backgroundOverwrite ?? currBackground;
-  const backgroundData = bgId ? getBackgroundById(bgId) : null;
+  const backgroundData = bgId !== null ? getBackgroundById(bgId) : null;
 
   useEffect(() => {
     if (configMode === null && backgroundData) {

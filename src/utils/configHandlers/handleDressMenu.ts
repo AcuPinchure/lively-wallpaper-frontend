@@ -56,7 +56,7 @@ export default function handleDressMenu() {
 
 function handleScheduleMenu() {
   const currDressOverwrite = useScenarioStore.getState().dressOverwrite;
-  const currSprite = currDressOverwrite
+  const currSprite = currDressOverwrite !== null
     ? getSpriteById(currDressOverwrite)
     : null;
 
@@ -120,7 +120,7 @@ function handleSelectSchedule(scheduleId: number) {
     });
     setOptions([
       ...Array.from(tempIds).map((tempId) => {
-        const currSprite = currDressOverwrite
+        const currSprite = currDressOverwrite !== null
           ? getSpriteById(currDressOverwrite)
           : null;
         return {

@@ -17,7 +17,7 @@ const Background: React.FC = () => {
   const { setCurrMessage } = useChatStore();
 
   const displayBackgroundId = backgroundOverwrite ?? currBackground;
-  const backgroundItem = displayBackgroundId
+  const backgroundItem = displayBackgroundId !== null
     ? getBackgroundById(displayBackgroundId)
     : null;
 
