@@ -1,15 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import useLayoutStore from "@/store/useLayoutStore";
-import {
-  BACKGROUND_DATA,
-  BACKGROUND_URL,
-  FALLBACK_BACKGROUND,
-} from "@/utils/constants";
+import { BACKGROUND_URL, FALLBACK_BACKGROUND } from "@/utils/constants";
 import { Box } from "@mui/material";
 import ImageWithFallback from "./ImageWithFallback";
 import useScenarioStore from "@/store/useScenarioStore";
 import { useEffect, useState } from "react";
 import useChatStore from "@/store/useChatStore";
+import { getBackgroundById, getLocationNameById } from "@/utils/dataHelpers";
 
 const Background: React.FC = () => {
   const [hide, setHide] = useState(false);
@@ -19,10 +16,13 @@ const Background: React.FC = () => {
   const { currBackground, backgroundOverwrite } = useScenarioStore();
   const { setCurrMessage } = useChatStore();
 
-  const displayBackground = backgroundOverwrite || currBackground;
+  const displayBackgroundId = backgroundOverwrite ?? currBackground;
+  const backgroundItem = displayBackgroundId
+    ? getBackgroundById(displayBackgroundId)
+    : null;
 
-  const bGSrc = displayBackground
-    ? `${BACKGROUND_URL}/${displayBackground}`
+  const bGSrc = backgroundItem
+    ? `${BACKGROUND_URL}/${backgroundItem.file_name}`
     : FALLBACK_BACKGROUND;
 
   useEffect(() => {
@@ -40,19 +40,15 @@ const Background: React.FC = () => {
   }, [configMode]);
 
   useEffect(() => {
-    if (configMode === null && displayBackground) {
+    if (configMode === null && backgroundItem) {
       if (loading.background) {
-        setCurrMessage(
-          `前往${
-            BACKGROUND_DATA[displayBackground as keyof typeof BACKGROUND_DATA]
-              .location
-          }中~`
-        );
+        const locationName = getLocationNameById(backgroundItem.location);
+        setCurrMessage(`前往${locationName}中~`);
       } else {
         setCurrMessage("");
       }
     }
-  }, [loading.background, configMode, displayBackground]);
+  }, [loading.background, configMode, displayBackgroundId]);
 
   return (
     <Box
