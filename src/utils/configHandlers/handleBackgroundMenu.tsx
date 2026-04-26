@@ -113,8 +113,7 @@ export function loadMarkerFromLocation(locationPath: string) {
               key: `bg-${bg.id}`,
               type: "option",
               text: bg.name,
-              active:
-                bg.id === useScenarioStore.getState().backgroundOverwrite,
+              active: bg.id === useScenarioStore.getState().backgroundOverwrite,
               onClick: () => {
                 setBackgroundOverwrite(bg.id);
                 handleCloseBackgroundMenu();

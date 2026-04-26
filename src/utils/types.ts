@@ -80,12 +80,15 @@ export interface Schedule {
   end_time: string; // HH:MM
 }
 
+export interface ScheduleData {
+  [key: string]: Schedule; // id.toString as key
+}
+
 export interface ScheduleTag {
   id: number;
   name: string;
-  backgrounds: number[]; // FKs of BackgroundItem
 }
 
-export interface ScheduleData {
+export interface ScheduleTagData {
   [key: string]: ScheduleTag; // id.toString as key
 }

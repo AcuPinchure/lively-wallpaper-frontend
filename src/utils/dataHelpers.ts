@@ -1,7 +1,7 @@
 import {
   BACKGROUND_DATA,
   LOCATION_DATA,
-  SCHEDULE_DATA,
+  SCHEDULE_TAG_DATA,
   SPRITE_DATA,
   TEMPERATURE_DATA,
 } from "./constants";
@@ -36,7 +36,9 @@ export function getLocationChildren(parentPath: string) {
     if (parentPath === "") {
       return locDepth === 1;
     }
-    return loc.name.startsWith(parentPath + "/") && locDepth === parentDepth + 1;
+    return (
+      loc.name.startsWith(parentPath + "/") && locDepth === parentDepth + 1
+    );
   });
 }
 
@@ -82,5 +84,5 @@ export function getTemperatureName(id: number): string {
 }
 
 export function getScheduleTagName(id: number): string {
-  return SCHEDULE_DATA[id.toString()].name;
+  return SCHEDULE_TAG_DATA[id.toString()].name;
 }

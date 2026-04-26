@@ -1,4 +1,9 @@
-import { BackgroundData, LocationData, ScheduleData } from "./types";
+import {
+  BackgroundData,
+  LocationData,
+  ScheduleData,
+  ScheduleTagData,
+} from "./types";
 import { SpriteData, TemperatureData } from "./types";
 
 export const SPRITE_DRESS_URL =
@@ -33,7 +38,6 @@ export const SCENARIO_MAP = {
   },
 };
 
-
 export const CUSTOM_EASE = "cubic-bezier(.47,0,.08,.99)";
 
 // range: 0 ~ 1
@@ -52,7 +56,6 @@ export const BACKGROUND_SCHEDULE_LEAVE_FACTOR = {
   commute: 0.6,
 };
 
-
 export const BACKGROUND_DATA = JSON.parse(
   window.localStorage.getItem("backgroundData")!,
 ) as BackgroundData;
@@ -65,12 +68,14 @@ export const SCHEDULE_DATA = JSON.parse(
   window.localStorage.getItem("scheduleData")!,
 ) as ScheduleData;
 
+export const SCHEDULE_TAG_DATA = JSON.parse(
+  window.localStorage.getItem("scheduleTags")!,
+) as ScheduleTagData;
 
 export const SPRITE_DATA = JSON.parse(
-  window.localStorage.getItem("spriteData")!
+  window.localStorage.getItem("spriteData")!,
 ) as SpriteData;
 
 export const TEMPERATURE_DATA = JSON.parse(
-  window.localStorage.getItem("temperatureData")!
+  window.localStorage.getItem("temperatureTags")!,
 ) as TemperatureData;
-

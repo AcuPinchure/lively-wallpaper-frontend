@@ -10,6 +10,7 @@ import { Box, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import ImageWithFallback from "./ImageWithFallback";
 import useScenarioStore from "@/store/useScenarioStore";
+import { getSpriteById } from "@/utils/dataHelpers";
 
 const Sprite: React.FC = () => {
   const [faceShuffle, setFaceShuffle] = useState<number>(0);
@@ -23,12 +24,13 @@ const Sprite: React.FC = () => {
 
   const displayExpression = expressionOverwrite || expression;
 
+  const displaySpriteId = dressOverwrite || currDress;
+  const spriteItem = displaySpriteId ? getSpriteById(displaySpriteId) : null;
+
   let dressSrc: string;
 
-  if (dressOverwrite) {
-    dressSrc = `${SPRITE_DRESS_URL}/${dressOverwrite}`;
-  } else if (currDress) {
-    dressSrc = `${SPRITE_DRESS_URL}/${currDress}`;
+  if (spriteItem) {
+    dressSrc = `${SPRITE_DRESS_URL}/${spriteItem.file_name}`;
   } else {
     dressSrc = FALLBACK_SPRITE_DRESS;
   }
