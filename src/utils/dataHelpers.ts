@@ -86,3 +86,7 @@ export function getTemperatureName(id: number): string {
 export function getScheduleTagName(id: number): string {
   return SCHEDULE_TAG_DATA[id.toString()].name;
 }
+
+export function resolveScheduleAlias(id: number): number {
+  return SCHEDULE_TAG_DATA[id.toString()]?.alias_of ?? id;
+}

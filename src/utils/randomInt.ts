@@ -1,6 +1,9 @@
+import nthDayOfYear from "./nthDayOfYear";
+
+/**
+ * Returns today's day-of-year modulo `x + 1`, yielding an integer in
+ * the inclusive range [0, x].
+ */
 export default function getRandomInt(x: number): number {
-  if (x < 0) {
-    throw new Error("Input must be a non-negative integer.");
-  }
-  return Math.floor(Math.random() * (x + 1));
+  return nthDayOfYear(new Date().toISOString()) % (x + 1);
 }

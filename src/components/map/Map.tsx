@@ -40,7 +40,7 @@ const Map: React.FC = () => {
         fitBounds();
       }, 1000);
     }
-  }, [configMode]);
+  }, [configMode, bgId]);
 
   return (
     <Box

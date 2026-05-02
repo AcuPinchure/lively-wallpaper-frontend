@@ -1,4 +1,4 @@
-interface BackgroundItem {
+export interface BackgroundItem {
   id: number;
   name: string;
   file_name: string;
@@ -30,7 +30,7 @@ export interface LocationData {
   [key: string]: LocationItem;
 }
 
-interface SpriteItem {
+export interface SpriteItem {
   id: number;
   name: string;
   file_name: string;
@@ -87,6 +87,8 @@ export interface ScheduleData {
 export interface ScheduleTag {
   id: number;
   name: string;
+  alias_of: number | null; // FK of ScheduleTag — sprite-side tag this aliases to
+  backgrounds: number[];
 }
 
 export interface ScheduleTagData {

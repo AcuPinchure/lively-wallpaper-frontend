@@ -86,6 +86,8 @@ export interface ScenarioStore {
   schedule: number | null;
   currMonth: number | null;
   temperature: number | null;
+  weather: number | null;
+  sun: number | null;
   updateTime: number;
   currDress: number | null;
   dressOverwrite: number | null;

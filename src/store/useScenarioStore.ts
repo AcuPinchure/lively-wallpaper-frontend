@@ -15,6 +15,8 @@ const useScenarioStore = create<ScenarioStore>((set) => ({
   schedule: initData.schedule,
   currMonth: initData.currMonth,
   temperature: initData.temperature,
+  weather: initData.weather,
+  sun: initData.sun,
   updateTime: initData.updateTime,
   currDress: initData.currDress,
   dressOverwrite: initData.dressOverwrite,
