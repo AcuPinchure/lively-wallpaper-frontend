@@ -1,0 +1,444 @@
+{
+    "1": {
+        "name": "夏季訓練服",
+        "file_name": "summer_practice_style.png",
+        "schedule": [
+            4,
+            2
+        ],
+        "temperature": [
+            1,
+            2
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 1
+    },
+    "2": {
+        "name": "冬季訓練服",
+        "file_name": "winter_practice_style.png",
+        "schedule": [
+            4,
+            2
+        ],
+        "temperature": [
+            4,
+            3
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 2
+    },
+    "3": {
+        "name": "夏季制服",
+        "file_name": "summer_uniform.png",
+        "schedule": [
+            2,
+            7
+        ],
+        "temperature": [
+            1,
+            2,
+            4,
+            3
+        ],
+        "start_month": 4,
+        "end_month": 9,
+        "id": 3
+    },
+    "4": {
+        "name": "冬季制服",
+        "file_name": "winter_uniform.png",
+        "schedule": [
+            2,
+            7
+        ],
+        "temperature": [
+            1,
+            2,
+            3
+        ],
+        "start_month": 10,
+        "end_month": 3,
+        "id": 4
+    },
+    "5": {
+        "name": "這是雪兔喔",
+        "file_name": "fes_sr_3.png",
+        "schedule": [
+            7
+        ],
+        "temperature": [
+            4
+        ],
+        "start_month": 11,
+        "end_month": 2,
+        "id": 5
+    },
+    "6": {
+        "name": "理想的女主角",
+        "file_name": "stage_costume.png",
+        "schedule": [
+            2
+        ],
+        "temperature": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 6
+    },
+    "7": {
+        "name": "夏季私服",
+        "file_name": "summer_private.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            1
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 7
+    },
+    "8": {
+        "name": "很有上進心",
+        "file_name": "gacha_sr_2.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            1
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 8
+    },
+    "9": {
+        "name": "盛開的花園",
+        "file_name": "fes_ur_1.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            1
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 9
+    },
+    "10": {
+        "name": "水之精靈",
+        "file_name": "event_sr_1.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            2
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 10
+    },
+    "11": {
+        "name": "同款的兔子",
+        "file_name": "event_sr_8.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            2
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 11
+    },
+    "12": {
+        "name": "真愛巧克力",
+        "file_name": "event_ur_3.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            2
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 12
+    },
+    "13": {
+        "name": "庭園派對",
+        "file_name": "event_ur_6.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            2
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 13
+    },
+    "14": {
+        "name": "可愛的孩子",
+        "file_name": "gacha_ur_2.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            2
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 14
+    },
+    "15": {
+        "name": "冬季私服",
+        "file_name": "winter_private.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            3
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 15
+    },
+    "16": {
+        "name": "化成一陣風",
+        "file_name": "event_sr_3.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            3
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 16
+    },
+    "17": {
+        "name": "前輩是我的",
+        "file_name": "event_ur_2_a.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            3
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 17
+    },
+    "18": {
+        "name": "練習擺動作",
+        "file_name": "fes_ur_3.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            3
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 18
+    },
+    "19": {
+        "name": "意外的素顏",
+        "file_name": "event_sr_6.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            4
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 19
+    },
+    "20": {
+        "name": "命運的邂逅",
+        "file_name": "fes_sr_1.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            4
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 20
+    },
+    "21": {
+        "name": "奧菲莉亞",
+        "file_name": "gacha_ur_1.png",
+        "schedule": [
+            11
+        ],
+        "temperature": [
+            4
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 21
+    },
+    "22": {
+        "name": "役者之魂",
+        "file_name": "event_sr_4.png",
+        "schedule": [
+            8
+        ],
+        "temperature": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 22
+    },
+    "23": {
+        "name": "桜坂牌刨冰",
+        "file_name": "event_ur_1.png",
+        "schedule": [
+            8
+        ],
+        "temperature": [
+            1
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 23
+    },
+    "24": {
+        "name": "夏日祭典",
+        "file_name": "event_ur_7.png",
+        "schedule": [
+            8
+        ],
+        "temperature": [
+            1,
+            2
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 24
+    },
+    "25": {
+        "name": "叢林探險隊",
+        "file_name": "event_ur_8.png",
+        "schedule": [
+            8
+        ],
+        "temperature": [
+            1
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 25
+    },
+    "26": {
+        "name": "海浪的聲音",
+        "file_name": "swimsuit.png",
+        "schedule": [
+            8
+        ],
+        "temperature": [
+            1
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 26
+    },
+    "27": {
+        "name": "桌球之道",
+        "file_name": "event_sr_2.png",
+        "schedule": [
+            8
+        ],
+        "temperature": [
+            4,
+            2,
+            3
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 27
+    },
+    "28": {
+        "name": "優雅的紅葉",
+        "file_name": "event_sr_7.png",
+        "schedule": [
+            8
+        ],
+        "temperature": [
+            4,
+            2,
+            3
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 28
+    },
+    "29": {
+        "name": "月之世界",
+        "file_name": "event_ur_2.png",
+        "schedule": [
+            8
+        ],
+        "temperature": [
+            4,
+            3
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 29
+    },
+    "30": {
+        "name": "森林的香氣",
+        "file_name": "fes_ur_2.png",
+        "schedule": [
+            5
+        ],
+        "temperature": [
+            1,
+            2
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 30
+    },
+    "31": {
+        "name": "電影之夜",
+        "file_name": "event_sr_9.png",
+        "schedule": [
+            5
+        ],
+        "temperature": [
+            1,
+            2
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 31
+    },
+    "32": {
+        "name": "睡衣放髮",
+        "file_name": "pajama.png",
+        "schedule": [
+            5
+        ],
+        "temperature": [
+            4,
+            3
+        ],
+        "start_month": 0,
+        "end_month": 0,
+        "id": 32
+    }
+}

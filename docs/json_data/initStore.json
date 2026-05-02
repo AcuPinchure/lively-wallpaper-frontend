@@ -1,0 +1,42 @@
+{
+    "chat": {
+        "loading": false,
+        "online": true,
+        "expand": false,
+        "currMessage": "",
+        "prevMessages": [],
+        "expression": "default",
+        "expressionOverwrite": null,
+        "options": []
+    },
+    "layout": {
+        "loading": {
+            "sprite": false,
+            "background": false
+        },
+        "doNotDisturb": false,
+        "configMode": null,
+        "statusBarHeight": 35,
+        "marginX": 10,
+        "actionHeight": 255,
+        "parallax": {
+            "startX": 0,
+            "startY": 0,
+            "x": 0,
+            "y": 0
+        },
+        "showDebug": false
+    },
+    "scenario": {
+        "schedule": 5,
+        "currMonth": 1,
+        "temperature": 2,
+        "weather": 1,
+        "sun": 2,
+        "updateTime": 0,
+        "currDress": 1,
+        "dressOverwrite": null,
+        "currBackground": 1,
+        "backgroundOverwrite": null
+    }
+}

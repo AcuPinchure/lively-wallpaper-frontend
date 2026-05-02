@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "sync-json": "node scripts/sync-json-to-html.mjs",
+    "predev": "npm run sync-json",
+    "prebuild": "npm run sync-json",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
