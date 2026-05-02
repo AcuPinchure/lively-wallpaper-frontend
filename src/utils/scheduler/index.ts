@@ -4,13 +4,14 @@ import getRandomInt from "../randomInt";
 import { getEnterScore as getBackgroundEnterScore } from "./backgroundScheduler";
 import { getEnterScore as getSpriteEnterScore } from "./spriteScheduler";
 
-export function decideSpriteAndBackground() {
+export function decideSpriteAndBackground(
+  schedule: number|null,
+  currMonth: number|null,
+  temperature: number|null,
+  weather: number|null,
+  sun: number|null,
+) {
   const {
-    schedule,
-    currMonth,
-    temperature,
-    weather,
-    sun,
     setCurrentDress,
     setCurrentBackground,
   } = useScenarioStore.getState();

@@ -32,12 +32,6 @@ export const FALLBACK_BACKGROUND = "/fallback/background.jpg";
 
 export const DATA_URL = "/data";
 
-export const SCENARIO_MAP = {
-  schedule: {
-    workDay: {},
-  },
-};
-
 export const CUSTOM_EASE = "cubic-bezier(.47,0,.08,.99)";
 
 // range: 0 ~ 1
