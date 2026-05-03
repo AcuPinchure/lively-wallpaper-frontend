@@ -2,6 +2,18 @@ import { create } from "zustand";
 import { ScenarioStore } from "./types";
 import { SCHEDULE_DATA } from "@/utils/constants";
 import getRandomInt from "@/utils/randomInt";
+import { fetchWeather } from "@/utils/apis/openWeatherAPI";
+import type { WeatherInfo } from "@/utils/apis/types";
+import {
+  getBackgroundById,
+  getLocationById,
+  getTemperatureTagId,
+  getWeatherTagId,
+} from "@/utils/dataHelpers";
+
+const WEATHER_THROTTLE_MS = 60 * 60 * 1000;
+const WEATHER_CACHE_KEY = "weatherCache";
+const UPDATE_TIME_KEY = "updateTime";
 
 const initData = JSON.parse(localStorage.getItem("initStore")!)
   .scenario as Omit<
@@ -13,7 +25,7 @@ const initData = JSON.parse(localStorage.getItem("initStore")!)
   | "setBackgroundOverwrite"
 >;
 
-const useScenarioStore = create<ScenarioStore>((set) => ({
+const useScenarioStore = create<ScenarioStore>((set, get) => ({
   schedule: initData.schedule,
   currMonth: initData.currMonth,
   temperature: initData.temperature,
@@ -24,9 +36,7 @@ const useScenarioStore = create<ScenarioStore>((set) => ({
   dressOverwrite: initData.dressOverwrite,
   currBackground: initData.currBackground,
   backgroundOverwrite: initData.backgroundOverwrite,
-  updateScenario: () => {
-    const sunRise = "06:00";
-    const sunSet = "18:00";
+  updateScenario: async () => {
     const SUN_TAG_RISE = 1;
     const SUN_TAG_DAY = 2;
     const SUN_TAG_SET = 3;
@@ -57,8 +67,41 @@ const useScenarioStore = create<ScenarioStore>((set) => ({
 
     const currMonth = now.getMonth() + 1;
 
-    const riseM = timeToMinutes(sunRise);
-    const setM = timeToMinutes(sunSet);
+    const nowMs = now.getTime();
+    const lastUpdate = Number(localStorage.getItem(UPDATE_TIME_KEY) ?? "0");
+    const cachedRaw = localStorage.getItem(WEATHER_CACHE_KEY);
+
+    let weatherData: { info: WeatherInfo; updateTime: number } | null = null;
+    let apiResult: "ok" | "skipped" | "failed" = "skipped";
+    if (cachedRaw && nowMs - lastUpdate < WEATHER_THROTTLE_MS) {
+      weatherData = {
+        info: JSON.parse(cachedRaw) as WeatherInfo,
+        updateTime: lastUpdate,
+      };
+    } else {
+      const { currBackground } = get();
+      if (currBackground !== null) {
+        const bg = getBackgroundById(currBackground);
+        const loc = getLocationById(bg.location);
+        try {
+          const info = await fetchWeather(Number(loc.lat), Number(loc.lng));
+          localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(info));
+          localStorage.setItem(UPDATE_TIME_KEY, String(nowMs));
+          weatherData = { info, updateTime: nowMs };
+          apiResult = "ok";
+        } catch {
+          apiResult = "failed";
+        }
+      }
+    }
+
+    if (weatherData === null) {
+      set({ schedule, currMonth });
+      return apiResult;
+    }
+
+    const riseM = timeToMinutes(weatherData.info.sunrise);
+    const setM = timeToMinutes(weatherData.info.sunset);
     let sun: number;
     if (currMinutes >= riseM - 60 && currMinutes <= riseM + 60) {
       sun = SUN_TAG_RISE;
@@ -70,14 +113,18 @@ const useScenarioStore = create<ScenarioStore>((set) => ({
       sun = SUN_TAG_NIGHT;
     }
 
+    const temperature = getTemperatureTagId(weatherData.info.temperature);
+    const weather = getWeatherTagId(weatherData.info.curr_weather);
+
     set({
       schedule,
       currMonth,
-      temperature: initData.temperature,
-      weather: initData.weather,
+      temperature,
+      weather,
       sun,
-      updateTime: Date.now(),
+      updateTime: weatherData.updateTime,
     });
+    return apiResult;
   },
   setCurrentDress: (dress) => set({ currDress: dress }),
   setCurrentBackground: (background) => set({ currBackground: background }),

@@ -1,3 +1,4 @@
+import type { DailyTemperature } from "./apis/types";
 import {
   BACKGROUND_DATA,
   LOCATION_DATA,
@@ -89,4 +90,24 @@ export function getScheduleTagName(id: number): string {
 
 export function resolveScheduleAlias(id: number): number {
   return SCHEDULE_TAG_DATA[id.toString()]?.alias_of ?? id;
+}
+
+// --- OpenWeather → tag converters ---
+
+// 1=clear, 2=cloud, 3=rain, 4=snow (see docs/json_data/weatherTags.json)
+export function getWeatherTagId(weatherId: number): number {
+  if (weatherId === 800 || weatherId === 801 || weatherId === 802) return 1;
+  const firstDigit = Math.floor(weatherId / 100);
+  if (firstDigit === 2 || firstDigit === 3 || firstDigit === 5) return 3;
+  if (firstDigit === 6) return 4;
+  return 2;
+}
+
+// 1=炎熱(hot), 2=溫暖(warm), 3=涼爽(cool), 4=寒冷(cold)
+export function getTemperatureTagId(temp: DailyTemperature): number {
+  const avg = (temp.min + temp.max) / 2;
+  if (avg < 12) return 4;
+  if (avg < 20) return 3;
+  if (avg < 28) return 2;
+  return 1;
 }

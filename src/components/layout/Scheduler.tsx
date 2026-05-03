@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import useScenarioStore from "@/store/useScenarioStore";
+import useChatStore from "@/store/useChatStore";
 import { decideSpriteAndBackground } from "@/utils/scheduler";
+import { alertOffline, alertOnline } from "@/utils/apis/connectionAlert";
 
 const UPDATE_INTERVAL_MS = 60 * 1000;
 
@@ -14,8 +16,14 @@ const Scheduler: React.FC = () => {
   useEffect(() => {
     let timeoutId: ReturnType<typeof setTimeout>;
 
-    const tick = () => {
-      useScenarioStore.getState().updateScenario();
+    const tick = async () => {
+      const result = await useScenarioStore.getState().updateScenario();
+      const { online } = useChatStore.getState();
+      if (result === "failed" && online) {
+        alertOffline();
+      } else if (result === "ok" && !online) {
+        alertOnline();
+      }
       timeoutId = setTimeout(tick, UPDATE_INTERVAL_MS);
     };
 

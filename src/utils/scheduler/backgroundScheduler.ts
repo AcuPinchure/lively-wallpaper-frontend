@@ -21,7 +21,7 @@ export function getEnterScore(
     seasonFactor = 1;
   } else if (backgroundAttribute.end_month >= backgroundAttribute.start_month) {
     seasonFactor = Number(
-      backgroundAttribute.end_month >= currentMonth ||
+      backgroundAttribute.end_month >= currentMonth &&
         backgroundAttribute.start_month <= currentMonth,
     );
   } else {

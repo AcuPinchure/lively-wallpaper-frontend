@@ -93,7 +93,7 @@ export interface ScenarioStore {
   dressOverwrite: number | null;
   currBackground: number | null;
   backgroundOverwrite: number | null;
-  updateScenario: () => void;
+  updateScenario: () => Promise<"ok" | "skipped" | "failed">;
   setCurrentDress: (dress: number) => void;
   setCurrentBackground: (background: number) => void;
   setDressOverwrite: (dress: number | null) => void;

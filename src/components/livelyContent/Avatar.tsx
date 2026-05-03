@@ -23,7 +23,6 @@ const Avatar: React.FC = () => {
     setLoading,
     setExpand,
     setExpression,
-    setOnline,
     setOptions,
   } = useChatStore();
 
@@ -43,12 +42,10 @@ const Avatar: React.FC = () => {
   }
 
   function handleActivateDoNotDisturb() {
-    setOnline(false);
     setDoNotDisturb(true);
   }
 
   function handleDeactivateDoNotDisturb() {
-    setOnline(true);
     setDoNotDisturb(false);
   }
 
